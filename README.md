@@ -12,7 +12,8 @@ npm ci
 npm run dev
 ```
 
-`npm run check` runs everything a change must pass: format, lint, types, tests and the build.
+`npm run check` runs everything a change must pass: format, lint, types, tests, the build and its
+size. `npm run test:e2e` opens the built site in real browsers; run `npx playwright install` once before it.
 
 ## Licence
 
