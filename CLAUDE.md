@@ -54,7 +54,8 @@ One test file: `npx vitest run src/app.test.tsx`.
   `feature/journal`.
 - **A change:** branch from `dev`, one pull request into `dev`, one change per pull request.
 - **A stack:** pull requests that build on each other are merged from the bottom up with a merge
-  commit. Squash only a pull request that nothing is stacked on.
+  commit. Delete each branch after its merge, so GitHub points the next one at `dev`. Squash only a
+  pull request that nothing is stacked on.
 - **A promotion:** one pull request from `dev` to `main`, merged with a merge commit.
 - **An urgent fix:** `hotfix/...` from `main`, a pull request into `main`, then one back into `dev`.
 - **Only the owner merges**, promotes and changes repository settings.
