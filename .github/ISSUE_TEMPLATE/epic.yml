@@ -1,0 +1,53 @@
+name: Epic
+description: A goal that takes several pull requests
+title: 'Epic: '
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What a child, parent or teacher can do when this is finished.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why now
+    validations:
+      required: true
+  - type: textarea
+    id: in-scope
+    attributes:
+      label: In scope
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What someone might expect here but won't get. Add it to docs/DEFERRED.md if it should come back.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Things anyone can check with yes or no.
+      placeholder: '- [ ] '
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks
+      description: What could go wrong, and what we do about it.
+  - type: input
+    id: plan
+    attributes:
+      label: Plan
+      description: Link to the file in docs/plans/.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: After creating the epic, add its sub-issues with **Create sub-issue** under the description.
