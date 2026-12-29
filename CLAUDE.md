@@ -1,0 +1,103 @@
+# Working on Ekspedisi Satwa Nusantara
+
+A web game where children aged 5 to 8 match Indonesian animals to their island and their food, in
+Indonesian or English. What we build and why is in [docs/plans/v1.md](docs/plans/v1.md).
+
+## Where things stand
+
+- The foundation is being set up. The game itself doesn't exist yet.
+- **Don't start version 0.1 before the owner has approved the design mockup.** The epic and its
+  sub-issues are created after that approval too.
+
+## Commands
+
+| Command            | What it does                                                             |
+| ------------------ | ------------------------------------------------------------------------ |
+| `npm run dev`      | Opens the site with live reload                                          |
+| `npm run check`    | Format, lint, types, unit tests, build and size limit; run before a push |
+| `npm run test:e2e` | Browser tests; run `npx playwright install` once first                   |
+| `npm run format`   | Formats every file                                                       |
+
+One test file: `npx vitest run src/app.test.tsx`.
+
+## Repository structure
+
+| Folder             | What it holds                                                       | Exists |
+| ------------------ | ------------------------------------------------------------------- | ------ |
+| `src/`             | The app. Unit tests sit beside the file they test                   | Yes    |
+| `src/core/`        | Shared parts: language, sound, profiles, saving, grown-ups, offline | 0.1    |
+| `src/games/satwa/` | This game: rules, screens, settings                                 | 0.1    |
+| `content/`         | Animal facts and every spoken line, as text files                   | 0.1    |
+| `public/art/`      | Pictures                                                            | 0.1    |
+| `public/voice/`    | Sound files, one folder per language                                | 0.1    |
+| `tools/`           | Scripts for development and the build                               | Yes    |
+| `e2e/`             | Browser tests                                                       | Yes    |
+| `docs/`            | Plans, small next steps, and what was put off                       | Yes    |
+| `.github/`         | Automatic checks, deployment and templates                          | Yes    |
+
+- `src/core` never imports from `src/games`. A lint rule enforces it.
+- The rules of the game are plain functions without screen, clock or storage. Screens never work out
+  whether an answer was right.
+
+## Branches
+
+`dev` → `main` → `staging` → `production`
+
+| Branch       | Purpose                                             | Site         |
+| ------------ | --------------------------------------------------- | ------------ |
+| `dev`        | Finished changes come together here; default branch | None         |
+| `main`       | What testers play                                   | GitHub Pages |
+| `staging`    | Release checks; created once there is a real host   | Later        |
+| `production` | The public game; created once there is a real host  | Later        |
+
+- **Names:** `feature/`, `fix/`, `chore/`, `docs/`, `content/` or `hotfix/`, then a short name, like
+  `feature/journal`.
+- **A change:** branch from `dev`, one pull request into `dev`, one change per pull request.
+- **A stack:** pull requests that build on each other are merged from the bottom up with a merge
+  commit. Squash only a pull request that nothing is stacked on.
+- **A promotion:** one pull request from `dev` to `main`, merged with a merge commit.
+- **An urgent fix:** `hotfix/...` from `main`, a pull request into `main`, then one back into `dev`.
+- **Only the owner merges**, promotes and changes repository settings.
+
+## Documentation
+
+| File                                 | What belongs there                                  |
+| ------------------------------------ | --------------------------------------------------- |
+| [README.md](README.md)               | For players, parents and teachers, in plain words   |
+| `CLAUDE.md`                          | How to work here. Keep it short                     |
+| [docs/plans/](docs/plans/v1.md)      | One file per plan or epic: what was decided and why |
+| [docs/TODO.md](docs/TODO.md)         | Small next steps that have no issue yet             |
+| [docs/DEFERRED.md](docs/DEFERRED.md) | What was put off, why, and what would bring it back |
+| GitHub issues                        | Work in progress, as an epic with sub-issues        |
+
+- A pull request updates every document it makes untrue.
+- An item leaves `TODO.md` when it becomes an issue, so nothing is tracked twice.
+- Something new that isn't in the plan goes to the owner first, not into the code.
+
+## Rules for content
+
+- Every fact needs two sources from different publishers. Wikipedia helps to find facts but isn't
+  one of the two.
+- "Endemic" means: found wild today on only one island or island group.
+- Accept every island where the animal truly lives.
+- Offer a food as a wrong choice only when the data marks it `never` for that animal.
+- A question name never names the island.
+- Write each spoken line as a whole sentence in both languages. Never glue parts together.
+- Indonesian speaks to the child as "kamu".
+
+## Rules for screens
+
+- A child who can't read can finish every screen.
+- Everything works by tap, by drag and by keyboard.
+- Touch targets are 2 cm where they fit and never under 1.4 cm. On a classroom panel, everything a
+  child touches sits in the lower half.
+- Never use lives, timers, streaks, a buzzer or a red cross.
+- Never show right or wrong by colour alone.
+
+## Never
+
+- Send anything from the device: no analytics, ads, web fonts or requests to other sites.
+- Ask a child for a name, age or photo, or write about a real child anywhere in this repository.
+- Commit keys, tokens or the built database.
+- Delete storage that isn't named `ekspedisi-satwa`. Other games share this web address.
+- Add a picture or a voice without noting where it came from and its licence.
