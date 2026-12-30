@@ -3,6 +3,7 @@ import { Hand } from '../../../core/drawing/signs';
 import { Words } from '../../../core/drawing/words';
 import type { Kind } from '../../../core/stage';
 import { colour, outline } from '../../../core/theme';
+import type { ChoiceState } from '../engine/round';
 import {
   anchorOf,
   centreOf,
@@ -12,18 +13,12 @@ import {
   type MapLayout,
 } from '../map/geography';
 
-/**
- * How an island looks. `open` can be picked, `gone` was picked and wrong, `glowing` is the answer
- * after 3 misses, `found` was right, and `quiet` no longer matters.
- */
-export type IslandState = 'open' | 'gone' | 'glowing' | 'found' | 'quiet';
-
 interface Props {
   id: string;
   sign: string;
   label: string;
   bubble: boolean;
-  state: IslandState;
+  state: ChoiceState;
   kind: Kind;
   layout: MapLayout;
   onPress: () => void;
@@ -56,7 +51,7 @@ export function Island({ label, onPress, ...props }: Props) {
 
 type Drawing = Omit<Props, 'label' | 'onPress'>;
 
-function look(state: IslandState, line: number) {
+function look(state: ChoiceState, line: number) {
   const faded = state === 'gone' || state === 'quiet';
   return {
     faded,

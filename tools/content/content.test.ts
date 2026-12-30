@@ -94,10 +94,15 @@ describe('the checks', () => {
     ]);
   });
 
-  it('refuse an animal in the game without a picture', () => {
-    const pictures = { animals: { harimau: 'harimau.svg', bekantan: 'bekantan.webp' } };
+  it('refuse an animal or a food in the game without a picture', () => {
+    const foods = ['daging', 'buah', 'daun', 'biji', 'serangga', 'cacing'];
+    const pictures = {
+      animals: { harimau: 'harimau.svg', bekantan: 'bekantan.webp' },
+      foods: Object.fromEntries(foods.map((food) => [food, `${food}.svg`])),
+    };
     expect(findMissingPictures(openDatabase(readContent(REAL)), pictures)).toEqual([
       'jalak-bali has no picture in public/art/animals',
+      'ikan has no picture in public/art/foods',
     ]);
   });
 

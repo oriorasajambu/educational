@@ -5,9 +5,9 @@ import { countClashes, EXPEDITION_LENGTH, orders, planExpedition } from './exped
 import linesEn from '../generated/lines.en.json';
 import linesId from '../generated/lines.id.json';
 import { foundAnimals, resultsOf, stepOf, type Answer, type Result } from './history';
-import { lineFor } from './line';
+import { linesFor } from './line';
 import { createRandom } from './random';
-import { askFood, askPlace, CHOICES, pick, type Question, type Step } from './round';
+import { askFood, askPlace, CHOICES, pick, stateOf, type Question, type Step } from './round';
 
 const STEPS: Step[] = [1, 2, 3];
 const animal = (id: string, places: string[]): Animal => ({
@@ -95,6 +95,26 @@ describe('a question', () => {
   });
 });
 
+describe('a choice', () => {
+  const states = (question: Question) =>
+    ['sumatra', 'kalimantan', 'jawa', 'bali', 'papua'].map((place) => stateOf(question, place));
+  const first = askPlace(two, facts, 3, createRandom(1));
+
+  it('glows after three misses, when it is right', () => {
+    expect(states(pickAll(first, ['jawa', 'bali']))).toEqual([
+      ...['open', 'open', 'gone', 'gone', 'open'],
+    ]);
+    expect(states(pickAll(first, ['jawa', 'bali', 'papua']))).toEqual([
+      ...['glowing', 'glowing', 'gone', 'gone', 'gone'],
+    ]);
+  });
+  it('lights up in every place where the animal lives, once one was found', () => {
+    expect(states(pickAll(first, ['jawa', 'sumatra']))).toEqual([
+      ...['found', 'found', 'quiet', 'quiet', 'quiet'],
+    ]);
+  });
+});
+
 describe('the line for a question', () => {
   it('exists in both languages, whatever the child picks', () => {
     for (const lines of [linesId, linesEn])
@@ -111,7 +131,7 @@ describe('the line for a question', () => {
               ...choices.map((choice) => pickAll(first, [choice])),
               ...[1, 2, 3].map((misses) => pickAll(first, wrong.slice(0, misses))),
             ];
-            for (const moment of moments) expect(lines).toHaveProperty([lineFor(moment)]);
+            for (const line of moments.flatMap(linesFor)) expect(lines).toHaveProperty([line]);
           }
   });
 
@@ -120,7 +140,7 @@ describe('the line for a question', () => {
     if (!bekantan) throw new Error('no animals');
     const first = askPlace(bekantan, realFacts, 3, createRandom(1));
     const picks = ['jawa', 'bali', 'papua', 'kalimantan'];
-    expect(picks.map((_, i) => lineFor(pickAll(first, picks.slice(0, i + 1))))).toEqual([
+    expect(picks.map((_, i) => linesFor(pickAll(first, picks.slice(0, i + 1))).join())).toEqual([
       'place.jawa.miss',
       'animal.bekantan.clue',
       'phrase.glow-place',
