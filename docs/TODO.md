@@ -19,4 +19,6 @@ default when the `github-pages` environment is made. Changing the default later 
 ## Before version 0.1
 
 - [ ] Choose the picture tool, and check that every model it uses allows a public game
+- [ ] Open a Google Cloud account with billing and a spending alert, and record the voices as
+      [CLAUDE.md](../CLAUDE.md#recording-the-voices) describes
 - [ ] Ask the biology teacher about jalak Bali's home: the sources say savanna, not dry forest

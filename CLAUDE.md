@@ -22,6 +22,24 @@ Indonesian or English. What we build and why is in [docs/plans/v1.md](docs/plans
 
 One test file: `npx vitest run src/app.test.tsx`.
 
+## Recording the voices
+
+This runs on the owner's computer, with the owner's own Google Cloud project. Nothing about the
+account is written into the repository.
+
+1. Once: install the Google Cloud command line, switch on the Text-to-Speech API, and run
+   `gcloud auth login` and `gcloud config set project YOUR-PROJECT`.
+2. `npm run voice -- --count` says how many lines and characters it would send, and sends nothing.
+3. `npm run voice` records every line that has no sound file or whose words changed.
+4. Listen to the files in `public/voice/`. Delete one that sounds wrong and run step 3 again. A word
+   the voice can't say goes into `pronunciations` in `content/voice.json`. A human recording with the
+   same file name works too.
+5. `npm run voice:heard -- id` marks everything in Indonesian as heard, and
+   `npm run voice:heard -- id/phrase.who` marks one line.
+6. Add a row to `art/CREDITS.md`, and commit the files with `content/recordings.json`.
+
+`npm run ready` lists what is still missing before a pull request into `main`.
+
 ## Repository structure
 
 | Folder             | What it holds                                                       | Exists |
