@@ -114,12 +114,12 @@ function Progress({ answers }: { answers: readonly Answer[] }) {
   return (
     <div class="space-y-7">
       <Section title={text('learned')}>
-        <dl class="space-y-2">
+        <ul class="space-y-2">
           {goals.map(({ id, done, all }) => (
-            <div key={id}>
+            <li key={id}>
               <div class="flex justify-between gap-3">
-                <dt>{text(id)}</dt>
-                <dd class="font-bold whitespace-nowrap">{`${String(done)} / ${String(all)}`}</dd>
+                <span>{text(id)}</span>
+                <b class="whitespace-nowrap">{`${String(done)} / ${String(all)}`}</b>
               </div>
               <svg
                 viewBox="0 0 100 3"
@@ -130,9 +130,9 @@ function Progress({ answers }: { answers: readonly Answer[] }) {
                 <rect width={100} height={3} fill="var(--color-foam)" />
                 <rect width={(100 * done) / all} height={3} fill="var(--color-deep)" />
               </svg>
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       </Section>
       <Section title={text('animals')}>
         <ul class="space-y-2">
