@@ -12,12 +12,13 @@ Indonesian or English. What we build and why is in [docs/plans/v1.md](docs/plans
 
 ## Commands
 
-| Command            | What it does                                                             |
-| ------------------ | ------------------------------------------------------------------------ |
-| `npm run dev`      | Opens the site with live reload                                          |
-| `npm run check`    | Format, lint, types, unit tests, build and size limit; run before a push |
-| `npm run test:e2e` | Browser tests; run `npx playwright install` once first                   |
-| `npm run format`   | Formats every file                                                       |
+| Command            | What it does                                                                  |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `npm run dev`      | Opens the site with live reload                                               |
+| `npm run check`    | Format, lint, types, unit tests, build and size limit; run before a push      |
+| `npm run test:e2e` | Browser tests; run `npx playwright install` once first                        |
+| `npm run content`  | Checks the animal facts and writes them for the site; the others run it first |
+| `npm run format`   | Formats every file                                                            |
 
 One test file: `npx vitest run src/app.test.tsx`.
 
@@ -28,7 +29,7 @@ One test file: `npx vitest run src/app.test.tsx`.
 | `src/`             | The app. Unit tests sit beside the file they test                   | Yes    |
 | `src/core/`        | Shared parts: language, sound, profiles, saving, grown-ups, offline | 0.1    |
 | `src/games/satwa/` | This game: rules, screens, settings                                 | 0.1    |
-| `content/`         | Animal facts and every spoken line, as text files                   | 0.1    |
+| `content/`         | Animal facts and every spoken line, as text files                   | Yes    |
 | `public/art/`      | Pictures                                                            | 0.1    |
 | `public/voice/`    | Sound files, one folder per language                                | 0.1    |
 | `tools/`           | Scripts for development and the build                               | Yes    |
@@ -78,6 +79,8 @@ One test file: `npx vitest run src/app.test.tsx`.
 
 ## Rules for content
 
+- An animal is one file in `content/animals/`. A `draft` may lack sources and stays out of the game;
+  `sourced` has them all; `reviewed` was read by the biology teacher.
 - Every fact needs two sources from different publishers. Wikipedia helps to find facts but isn't
   one of the two.
 - "Endemic" means: found wild today on only one island or island group.

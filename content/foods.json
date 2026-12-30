@@ -1,0 +1,72 @@
+{
+  "daging": {
+    "name": {
+      "id": "daging",
+      "en": "meat"
+    },
+    "miss": {
+      "id": "Itu daging. Coba makanan lain!",
+      "en": "That’s meat. Try another food!"
+    }
+  },
+  "buah": {
+    "name": {
+      "id": "buah",
+      "en": "fruit"
+    },
+    "miss": {
+      "id": "Itu buah. Coba makanan lain!",
+      "en": "That’s fruit. Try another food!"
+    }
+  },
+  "daun": {
+    "name": {
+      "id": "daun dan rumput",
+      "en": "leaves and grass"
+    },
+    "miss": {
+      "id": "Itu daun dan rumput. Coba makanan lain!",
+      "en": "Those are leaves and grass. Try another food!"
+    }
+  },
+  "biji": {
+    "name": {
+      "id": "biji dan kacang",
+      "en": "seeds and nuts"
+    },
+    "miss": {
+      "id": "Itu biji dan kacang. Coba makanan lain!",
+      "en": "Those are seeds and nuts. Try another food!"
+    }
+  },
+  "serangga": {
+    "name": {
+      "id": "serangga",
+      "en": "insects"
+    },
+    "miss": {
+      "id": "Itu serangga. Coba makanan lain!",
+      "en": "Those are insects. Try another food!"
+    }
+  },
+  "cacing": {
+    "name": {
+      "id": "cacing",
+      "en": "worms"
+    },
+    "miss": {
+      "id": "Itu cacing. Coba makanan lain!",
+      "en": "Those are worms. Try another food!"
+    }
+  },
+  "ikan": {
+    "name": {
+      "id": "ikan",
+      "en": "fish"
+    },
+    "miss": {
+      "id": "Itu ikan. Coba makanan lain!",
+      "en": "That’s fish. Try another food!"
+    }
+  }
+}

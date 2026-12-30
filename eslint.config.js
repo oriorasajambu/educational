@@ -5,7 +5,13 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['dist/', 'coverage/', 'playwright-report/', 'test-results/']),
+  globalIgnores([
+    'dist/',
+    'src/games/satwa/generated/',
+    'coverage/',
+    'playwright-report/',
+    'test-results/',
+  ]),
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

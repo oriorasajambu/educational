@@ -1,5 +1,6 @@
 node_modules/
 dist/
+src/games/satwa/generated/
 coverage/
 test-results/
 playwright-report/

@@ -1,0 +1,43 @@
+{
+  "sumatra": {
+    "name": { "id": "Sumatra", "en": "Sumatra" },
+    "miss": { "id": "Itu Sumatra. Coba pulau lain!", "en": "That’s Sumatra. Try another island!" }
+  },
+  "jawa": {
+    "name": { "id": "Jawa", "en": "Java (Jawa)" },
+    "miss": { "id": "Itu Jawa. Coba pulau lain!", "en": "That’s Java. Try another island!" }
+  },
+  "bali": {
+    "bubble": true,
+    "name": { "id": "Bali", "en": "Bali" },
+    "miss": { "id": "Itu Bali. Coba pulau lain!", "en": "That’s Bali. Try another island!" }
+  },
+  "kalimantan": {
+    "name": { "id": "Kalimantan", "en": "Kalimantan" },
+    "miss": {
+      "id": "Itu Kalimantan. Coba pulau lain!",
+      "en": "That’s Kalimantan. Try another island!"
+    }
+  },
+  "sulawesi": {
+    "name": { "id": "Sulawesi", "en": "Sulawesi" },
+    "miss": { "id": "Itu Sulawesi. Coba pulau lain!", "en": "That’s Sulawesi. Try another island!" }
+  },
+  "nusa-tenggara": {
+    "bubble": true,
+    "name": { "id": "Nusa Tenggara", "en": "Nusa Tenggara" },
+    "miss": {
+      "id": "Itu Nusa Tenggara. Coba pulau lain!",
+      "en": "That’s Nusa Tenggara. Try another island!"
+    }
+  },
+  "maluku": {
+    "bubble": true,
+    "name": { "id": "Maluku", "en": "Maluku" },
+    "miss": { "id": "Itu Maluku. Coba pulau lain!", "en": "That’s Maluku. Try another island!" }
+  },
+  "papua": {
+    "name": { "id": "Papua", "en": "Papua" },
+    "miss": { "id": "Itu Papua. Coba pulau lain!", "en": "That’s Papua. Try another island!" }
+  }
+}
