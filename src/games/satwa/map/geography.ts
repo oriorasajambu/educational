@@ -132,8 +132,11 @@ export const coastAbroad = (layout: MapLayout) => draw(layout, abroad);
 export const coastAbroadOf = (layout: MapLayout, id: string) =>
   draw(
     layout,
-    abroad.filter(([first]) => id === (first && first[0] > 135 ? 'papua' : 'kalimantan')),
+    abroad.filter(([first]) => first && id === ownerOf(first)),
   );
+/** Timor, between the two, belongs to neither: Nusa Tenggara shows in a bubble without it. */
+const ownerOf = ([longitude]: Point) =>
+  longitude < 120 ? 'kalimantan' : longitude > 135 ? 'papua' : null;
 
 /** The outline of some rings, scaled to fit a width and centred on 0,0. */
 export function outlineOf(id: string, width: number): string {
