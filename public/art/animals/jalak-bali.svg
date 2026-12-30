@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="800" height="800">
+  <path d="M18 176C70 166 130 182 188 168" fill="none" stroke="#17313e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 176C70 166 130 182 188 168" fill="none" stroke="#8a5a3c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 132C40 146 24 160 10 166L24 176C44 170 66 160 82 148Z" fill="#fff" stroke="#17313e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 153L10 166L24 176L43 168Z" fill="#17313e"/>
+  <path d="M126 38C96 36 84 62 72 88C60 112 52 128 62 146C74 164 108 166 132 146C152 128 158 98 156 74C154 50 144 39 126 38Z" fill="#fff" stroke="#17313e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150 58C156 96 146 130 120 146C102 156 80 156 66 146C96 164 128 152 140 134C152 114 156 86 150 58Z" fill="#cfdfe4"/>
+  <path d="M92 84C70 96 54 120 44 146C66 148 96 142 112 122C120 106 112 82 92 84Z" fill="#f3f8f9" stroke="#17313e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52 128C48 135 46 140 44 146C56 147 70 145 82 141C70 139 60 135 52 128Z" fill="#17313e"/>
+  <path d="M122 40C104 22 86 18 66 24C74 28 78 32 82 36C74 36 68 38 62 44C78 42 92 48 104 56Z" fill="#fff" stroke="#17313e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M118 60C124 46 146 48 154 62C146 76 124 76 118 60Z" fill="#3d8fe0" stroke="#17313e" stroke-width="3.500" stroke-linejoin="round"/>
+  <circle cx="135" cy="61" r="7" fill="#17313e"/><circle cx="133" cy="58.500" r="2.500" fill="#fff"/>
+  <path d="M153 60L188 74C178 82 164 84 153 80Z" fill="#f1bd4e" stroke="#17313e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M153 60L166 65C166 72 164 78 160 82L153 80Z" fill="#8aa1ab"/>
+  <path d="M154 72L176 75" fill="none" stroke="#17313e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 156v18M118 153v20" fill="none" stroke="#6f8f9c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 175h16M110 174h16" fill="none" stroke="#17313e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

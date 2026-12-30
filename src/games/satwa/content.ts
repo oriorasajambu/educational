@@ -2,6 +2,8 @@
 
 export interface Place {
   id: string;
+  /** The Indonesian name, which the map shows in every language. */
+  sign: string;
   /** Too small to press on the map, so it is drawn enlarged in a bubble. */
   bubble: boolean;
 }

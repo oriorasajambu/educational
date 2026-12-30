@@ -1,7 +1,9 @@
 import type { ComponentChildren } from 'preact';
+import type { Explorer } from '../explorers';
 import { useSpeech } from '../speech';
 import { useStage, type Kind } from '../stage';
 import { colour, outline } from '../theme';
+import { BadgePicture } from './badges';
 import { icons, type Icon } from './icons';
 import { Words } from './words';
 
@@ -9,12 +11,17 @@ interface PressProps {
   label: string;
   /** For a button that stays pressed, like the picked badge. */
   pressed?: boolean;
+  /** Stays in place and keeps the keyboard focus, but does nothing. */
+  disabled?: boolean;
   onPress: () => void;
   children: ComponentChildren;
 }
 
 /** Makes a drawing work as a button, for a finger, a mouse, a keyboard and a screen reader. */
-export function Press({ label, pressed, onPress, children }: PressProps) {
+export function Press({ label, pressed, disabled, onPress, children }: PressProps) {
+  const press = () => {
+    if (!disabled) onPress();
+  };
   return (
     <g
       class="press"
@@ -22,11 +29,12 @@ export function Press({ label, pressed, onPress, children }: PressProps) {
       tabindex={0}
       aria-label={label}
       aria-pressed={pressed}
-      onClick={onPress}
+      aria-disabled={disabled}
+      onClick={press}
       onKeyDown={(event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
-        onPress();
+        press();
       }}
     >
       {children}
@@ -84,6 +92,35 @@ export function BackButton({ onPress }: { onPress: () => void }) {
   );
 }
 
+/** In the left corner: back to base camp, with the badge of whoever is playing. */
+export function HomeButton({ explorer, onPress }: { explorer: Explorer; onPress: () => void }) {
+  const { kind, h } = useStage();
+  const { words } = useSpeech();
+  const { size, gap } = CORNER[kind];
+  const y = cornerTop(kind, h);
+  return (
+    <>
+      <RoundButton
+        x={gap}
+        y={y}
+        size={size}
+        icon="home"
+        label={words('label.home')}
+        onPress={onPress}
+      />
+      <g class="pointer-events-none">
+        <BadgePicture
+          x={gap + size * 0.72}
+          y={y + size * 0.64}
+          size={size * 0.46}
+          badge={explorer.badge}
+          colour={explorer.colour}
+        />
+      </g>
+    </>
+  );
+}
+
 /** In the right corner of every screen that says something. */
 export function EarButton({ onPress }: { onPress: () => void }) {
   const { kind, w, h } = useStage();
@@ -108,35 +145,40 @@ const CAPTION: Record<Kind, { top: number; side: number; h: number; size: number
   panel: { top: 40, side: 240, h: 210, size: 92 },
 };
 
+interface CaptionProps {
+  /** A place of its own, for a screen with a picture in the way. */
+  box?: { x: number; y: number; w: number; h: number; size: number } | undefined;
+  children: string;
+}
+
 /** What the voice says, on a white strip along the top. */
-export function Caption({ children }: { children: string }) {
+export function Caption({ box, children }: CaptionProps) {
   const { kind, w } = useStage();
   const { captions } = useSpeech();
-  const { top, side, h, size } = CAPTION[kind];
-  const width = w - 2 * side;
+  const strip = CAPTION[kind];
+  const {
+    x,
+    y,
+    w: width,
+    h,
+    size,
+  } = box ?? { x: strip.side, y: strip.top, w: w - 2 * strip.side, h: strip.h, size: strip.size };
   const corner = Math.min(h / 2, 40);
   return (
     <>
       {captions && (
         <g aria-hidden="true">
+          <rect x={x} y={y + h * 0.05} width={width} height={h} rx={corner} fill={colour.ink} />
           <rect
-            x={side}
-            y={top + h * 0.05}
-            width={width}
-            height={h}
-            rx={corner}
-            fill={colour.ink}
-          />
-          <rect
-            x={side}
-            y={top}
+            x={x}
+            y={y}
             width={width}
             height={h}
             rx={corner}
             fill={colour.white}
             {...outline(Math.max(3, size * 0.12))}
           />
-          <Words x={side + corner} y={top} w={width - 2 * corner} h={h} size={size}>
+          <Words x={x + corner} y={y} w={width - 2 * corner} h={h} size={size}>
             {children}
           </Words>
         </g>

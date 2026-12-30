@@ -20,9 +20,13 @@ export function exportFacts(db: Database): Facts {
 
   return {
     places: db
-      .prepare<[], { id: string; bubble: number }>('SELECT id, bubble FROM place ORDER BY sort')
+      .prepare<[], { id: string; bubble: number; sign: string }>(
+        `SELECT place.id, bubble, caption AS sign
+         FROM place JOIN line ON line.id = 'place.' || place.id || '.name' AND locale = 'id'
+         ORDER BY sort`,
+      )
       .all()
-      .map(({ id, bubble }) => ({ id, bubble: bubble === 1 })),
+      .map(({ id, bubble, sign }) => ({ id, sign, bubble: bubble === 1 })),
     animals: animals.map((animal) => {
       const [food] = foodsOf.all(animal.id, 'main');
       if (!food) throw new Error(`${animal.id} has no main food`);

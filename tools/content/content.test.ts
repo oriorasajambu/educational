@@ -7,6 +7,7 @@ import { findProblems } from './checks.ts';
 import { openDatabase } from './database.ts';
 import { exportFacts, exportLines, exportSources } from './export.ts';
 import { readContent, type Content } from './read.ts';
+import { findMissingPictures } from './pictures.ts';
 import { findStrayRecordings } from './recordings.ts';
 
 const REAL = join(import.meta.dirname, '..', '..', 'content');
@@ -90,6 +91,13 @@ describe('the checks', () => {
     const recordings = { id: ['animal.harimau.ask'], en: ['animal.tiger.ask'] };
     expect(findStrayRecordings(openDatabase(readContent(REAL)), recordings)).toEqual([
       'public/voice/en/animal.tiger.ask.mp3 belongs to no line',
+    ]);
+  });
+
+  it('refuse an animal in the game without a picture', () => {
+    const pictures = { animals: { harimau: 'harimau.svg', bekantan: 'bekantan.webp' } };
+    expect(findMissingPictures(openDatabase(readContent(REAL)), pictures)).toEqual([
+      'jalak-bali has no picture in public/art/animals',
     ]);
   });
 

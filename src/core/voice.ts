@@ -3,8 +3,11 @@ const SILENCE =
   'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
 
 export interface Voice {
-  /** Says some lines one after the other, and stops whatever was being said. */
-  say: (lines: readonly string[]) => void;
+  /**
+   * Says some lines one after the other, and stops whatever was being said. The answer stops these
+   * lines, and does nothing once something else is being said.
+   */
+  say: (lines: readonly string[]) => () => void;
   stop: () => void;
   setMuted: (muted: boolean) => void;
 }
@@ -50,9 +53,12 @@ export function createVoice(
     stop,
     say(lines) {
       stop();
-      if (!unlocked || muted) return;
-      current = new AbortController();
-      void sayAll(lines, current.signal);
+      const mine = new AbortController();
+      current = mine;
+      if (unlocked && !muted) void sayAll(lines, mine.signal);
+      return () => {
+        if (current === mine) stop();
+      };
     },
     setMuted(next) {
       muted = next;

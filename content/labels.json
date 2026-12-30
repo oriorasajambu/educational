@@ -82,5 +82,13 @@
   "back": {
     "id": "Kembali",
     "en": "Back"
+  },
+  "home": {
+    "id": "Ke kemah",
+    "en": "Back to camp"
+  },
+  "start": {
+    "id": "Mulai ekspedisi",
+    "en": "Start the expedition"
   }
 }

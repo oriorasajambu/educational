@@ -43,6 +43,9 @@ describe('words in a box', () => {
         expect(rows.length * size).toBeLessThanOrEqual(height);
       }
   });
+  it('can be one word on every row', () => {
+    expect(fitWords('Nusa Tenggara', 78, 40, 15).rows).toEqual(['Nusa', 'Tenggara']);
+  });
   it('leave no single word on the last row', () => {
     const { rows } = fitWords('Betul! Bekantan makan daun muda.', 560, 200, 40);
     expect(rows).toHaveLength(2);

@@ -53,6 +53,18 @@ describe('the voice', () => {
     expect(spoken()).toEqual(['broken.mp3', 'two.mp3']);
   });
 
+  it('can be stopped, but not by something it said before', () => {
+    voice.unlock();
+    audio.pause.mockClear();
+    const stopFirst = voice.say(['one']);
+    const stopSecond = voice.say(['two']);
+    audio.pause.mockClear();
+    stopFirst();
+    expect(audio.pause).not.toHaveBeenCalled();
+    stopSecond();
+    expect(audio.pause).toHaveBeenCalledOnce();
+  });
+
   it('drops the rest of the old lines when it says something new', async () => {
     voice.unlock();
     voice.say(['one', 'two']);

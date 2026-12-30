@@ -21,9 +21,26 @@ export function stageFor(width: number, height: number, touch: boolean): Stage {
   return { kind: 'tablet', w: 1280, h: Math.round(clamp(720, 1280 / ratio, 960)) };
 }
 
-function measure(): Stage {
-  return stageFor(innerWidth, innerHeight, matchMedia('(any-pointer: coarse)').matches);
+const canTouch = () => matchMedia('(any-pointer: coarse)').matches;
+const measure = () => stageFor(innerWidth, innerHeight, canTouch());
+/** Whether a phone or tablet is held upright. A tall window on a computer doesn't count. */
+const isUpright = () => canTouch() && innerHeight > innerWidth;
+
+/** Keeps a measurement of the window up to date. */
+function useWindow<T>(read: () => T): T {
+  const [value, setValue] = useState(read);
+  useEffect(() => {
+    const update = () => {
+      setValue(read);
+    };
+    addEventListener('resize', update);
+    return () => {
+      removeEventListener('resize', update);
+    };
+  }, [read]);
+  return value;
 }
+export const useUpright = () => useWindow(isUpright);
 
 const StageContext = createContext<Stage | null>(null);
 
@@ -33,24 +50,20 @@ export function useStage(): Stage {
   return stage;
 }
 
-/** Fills the window with one drawing, scaled to fit. Every screen of the game is drawn on it. */
-export function Stage({ children }: { children: ComponentChildren }) {
-  const [stage, setStage] = useState(measure);
-  useEffect(() => {
-    const update = () => {
-      setStage(measure());
-    };
-    addEventListener('resize', update);
-    return () => {
-      removeEventListener('resize', update);
-    };
-  }, []);
+interface Props {
+  /** Keeps everything as it is, but out of sight and out of reach. */
+  hidden?: boolean;
+  children: ComponentChildren;
+}
 
+/** Fills the window with one drawing, scaled to fit. Every screen of the game is drawn on it. */
+export function Stage({ hidden, children }: Props) {
+  const stage = useWindow(measure);
   return (
     <StageContext.Provider value={stage}>
       <svg
         viewBox={`0 0 ${String(stage.w)} ${String(stage.h)}`}
-        class="fixed inset-0 h-full w-full touch-manipulation select-none"
+        class={`fixed inset-0 h-full w-full touch-pinch-zoom select-none ${hidden ? 'invisible' : ''}`}
       >
         {children}
       </svg>

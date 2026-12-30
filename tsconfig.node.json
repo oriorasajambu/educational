@@ -5,5 +5,5 @@
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["*.config.ts", "tools", "e2e"]
+  "include": ["*.config.ts", "tools"]
 }
