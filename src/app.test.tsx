@@ -1,24 +1,37 @@
 import { cleanup, render, screen } from '@testing-library/preact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './app';
 
-afterEach(cleanup);
+beforeEach(() => {
+  // jsdom has no layout and no sound.
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe('App', () => {
-  it('names the game in its only main heading', () => {
-    render(<App />);
+  it('shows everything in the chosen language, and changes all of it', async () => {
+    const { rerender } = render(<App locale="id" />);
+    expect(await screen.findByRole('button', { name: 'Ulangi' })).toBeDefined();
+    expect(screen.getAllByText('Ayo, mulai ekspedisi!').length).toBeGreaterThan(0);
+    expect(document.documentElement.lang).toBe('id');
 
-    const headings = screen.getAllByRole('heading', { level: 1 });
-
-    expect(headings.map((heading) => heading.textContent)).toEqual(['Ekspedisi Satwa Nusantara']);
+    rerender(<App locale="en" />);
+    expect(await screen.findByRole('button', { name: 'Say it again' })).toBeDefined();
+    expect(screen.queryAllByText('Ayo, mulai ekspedisi!')).toEqual([]);
+    expect(document.documentElement.lang).toBe('en');
   });
 
-  it('marks the English line as English, because the page itself is Indonesian', () => {
-    render(<App />);
+  it('keeps the words for a screen reader when captions are off', async () => {
+    const { rerender } = render(<App locale="en" />);
+    expect(await screen.findAllByText('Let’s start an expedition!')).toHaveLength(2);
 
-    expect(screen.getByText('This game is being made.').closest('[lang]')).toHaveProperty(
-      'lang',
-      'en',
-    );
+    rerender(<App locale="en" captions={false} />);
+    const [words, ...others] = screen.getAllByText('Let’s start an expedition!');
+    expect(others).toEqual([]);
+    expect(words?.closest('[aria-live]')).not.toBeNull();
   });
 });

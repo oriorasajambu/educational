@@ -1,10 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { z } from 'zod';
-
-/** Every line has to exist in each of these. To add a language, add it here and to the content. */
-export const LOCALES = ['id', 'en'] as const;
-export type Locale = (typeof LOCALES)[number];
+import type { Locale } from '../../src/core/locale.ts';
 
 const text = z.string().trim().min(1);
 const translated = z.strictObject({ id: text, en: text } satisfies Record<Locale, z.ZodType>);
@@ -51,7 +48,10 @@ export interface Content {
   places: z.output<typeof placesFile>;
   foods: z.output<typeof foodsFile>;
   habitats: z.output<typeof habitatsFile>;
+  /** Spoken sentences that belong to no animal, place or food. */
   phrases: z.output<typeof phrasesFile>;
+  /** Words for screen readers, on buttons that show only a picture. They are never spoken. */
+  labels: z.output<typeof phrasesFile>;
   animals: Record<string, z.output<typeof animalFile>>;
 }
 
@@ -70,6 +70,7 @@ export function readContent(folder: string): Content {
     foods: read('foods.json', foodsFile),
     habitats: read('habitats.json', habitatsFile),
     phrases: read('phrases.json', phrasesFile),
+    labels: read('labels.json', phrasesFile),
     animals: Object.fromEntries(
       animalFiles
         .sort()

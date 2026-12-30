@@ -1,1 +1,43 @@
+@import '@fontsource/andika/latin-400.css';
+@import '@fontsource/andika/latin-700.css';
+@import '@fontsource/baloo-2/latin-800.css';
 @import 'tailwindcss';
+
+@theme static {
+  --color-ink: #17313e;
+  --color-deep: #0f5f78;
+  --color-sea: #38a9c4;
+  --color-foam: #d5f0f2;
+  --color-leaf: #5fb548;
+  --color-forest: #26734d;
+  --color-sand: #f7dc9a;
+  --color-sun: #ffc53d;
+  --color-coral: #ee6a45;
+  --color-berry: #a83263;
+  --color-bark: #8a5a3c;
+  --color-white: #ffffff;
+
+  --font-sans: 'Andika', sans-serif;
+  --font-title: 'Baloo 2', sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-deep);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Anything drawn that can be pressed. */
+  .press {
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .press:focus-visible {
+    outline: 5px solid var(--color-white);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+}

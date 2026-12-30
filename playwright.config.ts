@@ -11,8 +11,8 @@ export default defineConfig({
   use: { baseURL: url, trace: 'on-first-retry' },
   // The game is played sideways, on Android phones, iPhones and classroom panels.
   projects: [
-    { name: 'android-phone', use: devices['Pixel 7 landscape'] },
-    { name: 'iphone', use: devices['iPhone 14 landscape'] },
+    { name: 'android-phone', use: { ...devices['Pixel 7 landscape'], locale: 'id-ID' } },
+    { name: 'iphone', use: { ...devices['iPhone 14 landscape'], locale: 'en-US' } },
     {
       name: 'classroom-panel',
       use: {
@@ -20,6 +20,7 @@ export default defineConfig({
         viewport: { width: 1920, height: 1080 },
         deviceScaleFactor: 2,
         hasTouch: true,
+        locale: 'id-ID',
       },
     },
   ],

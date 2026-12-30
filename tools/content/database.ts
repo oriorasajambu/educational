@@ -1,5 +1,6 @@
 import Database from 'better-sqlite3';
-import { LOCALES, type Content, type Locale } from './read.ts';
+import { LOCALES, type Locale } from '../../src/core/locale.ts';
+import type { Content } from './read.ts';
 
 /** Fills an SQLite database in memory. The schema refuses unknown places, foods and habitats. */
 export function openDatabase(content: Content): Database.Database {
@@ -41,6 +42,7 @@ export function openDatabase(content: Content): Database.Database {
 
   for (const locale of LOCALES) addLocale(locale);
   addLines('phrase', content.phrases);
+  addLines('label', content.labels);
 
   Object.entries(content.places).forEach(([id, { bubble, name, miss }], sort) => {
     addPlace(id, sort, Number(bubble));

@@ -35,6 +35,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@fontsource/andika": "^6.0.1",
+    "@fontsource/baloo-2": "^6.0.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/preact": "^3.2.6",
