@@ -7,18 +7,21 @@ import { Words } from './words';
 
 interface PressProps {
   label: string;
+  /** For a button that stays pressed, like the picked badge. */
+  pressed?: boolean;
   onPress: () => void;
   children: ComponentChildren;
 }
 
 /** Makes a drawing work as a button, for a finger, a mouse, a keyboard and a screen reader. */
-export function Press({ label, onPress, children }: PressProps) {
+export function Press({ label, pressed, onPress, children }: PressProps) {
   return (
     <g
       class="press"
       role="button"
       tabindex={0}
       aria-label={label}
+      aria-pressed={pressed}
       onClick={onPress}
       onKeyDown={(event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -64,6 +67,24 @@ export const CORNER: Record<Kind, { size: number; gap: number }> = {
 export const cornerTop = (kind: Kind, h: number) =>
   kind === 'panel' ? h * 0.53 : CORNER[kind].gap;
 
+/** In the left corner, for leaving a screen. */
+export function BackButton({ onPress }: { onPress: () => void }) {
+  const { kind, h } = useStage();
+  const { words } = useSpeech();
+  const { size, gap } = CORNER[kind];
+  return (
+    <RoundButton
+      x={gap}
+      y={cornerTop(kind, h)}
+      size={size}
+      icon="back"
+      label={words('label.back')}
+      onPress={onPress}
+    />
+  );
+}
+
+/** In the right corner of every screen that says something. */
 export function EarButton({ onPress }: { onPress: () => void }) {
   const { kind, w, h } = useStage();
   const { words } = useSpeech();

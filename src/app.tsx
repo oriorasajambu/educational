@@ -1,19 +1,26 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { Explorer } from './core/explorers';
 import type { Locale } from './core/locale';
 import { SpeechProvider } from './core/speech';
 import { Stage } from './core/stage';
+import type { Storage } from './core/storage';
 import { createVoice } from './core/voice';
 import type { Lines } from './games/satwa/content';
+import type { Answer } from './games/satwa/engine/history';
+import { Game } from './games/satwa/game';
 import { loadLines, recordingOf } from './games/satwa/load';
-import { Camp } from './games/satwa/screens/camp';
 
 interface Props {
+  storage: Storage<Answer>;
+  /** The language of the device. An explorer who plays brings their own. */
   locale: Locale;
   sound?: boolean;
   captions?: boolean;
 }
 
-export function App({ locale, sound = true, captions = true }: Props) {
+export function App({ storage, locale: ofDevice, sound = true, captions = true }: Props) {
+  const [explorer, setExplorer] = useState<Explorer | null>(null);
+  const locale = explorer?.locale ?? ofDevice;
   const lines = useLines(locale);
   const voice = useMemo(() => createVoice((line) => recordingOf(locale, line)), [locale]);
 
@@ -41,7 +48,7 @@ export function App({ locale, sound = true, captions = true }: Props) {
       <main>
         <h1 class="sr-only">Ekspedisi Satwa Nusantara</h1>
         <Stage>
-          <Camp />
+          <Game storage={storage} locale={ofDevice} explorer={explorer} onPlay={setExplorer} />
         </Stage>
       </main>
     </SpeechProvider>

@@ -1,5 +1,7 @@
-import { Caption, EarButton } from '../../../core/drawing/buttons';
-import { useSaying } from '../../../core/speech';
+import { BadgePicture } from '../../../core/drawing/badges';
+import { Caption, CORNER, cornerTop, EarButton, Press } from '../../../core/drawing/buttons';
+import type { Explorer } from '../../../core/explorers';
+import { useSaying, useSpeech } from '../../../core/speech';
 import { useStage, type Kind } from '../../../core/stage';
 import { Beach, Palm, Tent } from './scenery';
 
@@ -11,10 +13,18 @@ const LAYOUT: Record<Kind, { tent: Spot; palm: Spot }> = {
   panel: { tent: [120, 120, 6.4], palm: [800, 200, 4.2] },
 };
 
-export function Camp() {
+interface Props {
+  explorer: Explorer;
+  /** Back to the question who is playing. */
+  onLeave: () => void;
+}
+
+export function Camp({ explorer, onLeave }: Props) {
+  const { words } = useSpeech();
   const { kind, h } = useStage();
   const { caption, repeat } = useSaying('phrase.camp');
   const { tent, palm } = LAYOUT[kind];
+  const { size, gap } = CORNER[kind];
   const at = ([x, y, scale]: Spot) =>
     `translate(${String(x)} ${String(h - y)}) scale(${String(scale)})`;
   return (
@@ -26,6 +36,9 @@ export function Camp() {
       <g transform={at(tent)}>
         <Tent />
       </g>
+      <Press label={words('label.change-explorer')} onPress={onLeave}>
+        <BadgePicture x={gap} y={cornerTop(kind, h)} size={size} {...explorer} />
+      </Press>
       <Caption>{caption}</Caption>
       <EarButton onPress={repeat} />
     </>

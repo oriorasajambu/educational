@@ -19,6 +19,9 @@ export const icons = {
       <path d="M44 42C44 30 64 30 63 44C62 54 50 52 52 64" fill="none" {...outline(6)} />
     </>
   ),
+  next: <path d="M34 20L78 50L34 80Z" fill={colour.ink} {...outline(10)} />,
+  back: <path d="M66 20L22 50L66 80Z" fill={colour.ink} {...outline(10)} />,
+  plus: <path d="M50 22V78M22 50H78" fill="none" {...outline(14)} />,
 } satisfies Record<string, JSX.Element>;
 
 export type Icon = keyof typeof icons;
