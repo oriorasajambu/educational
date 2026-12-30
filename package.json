@@ -30,6 +30,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "idb": "^8.0.4",
     "preact": "^11.3.0"
   },
   "devDependencies": {
@@ -45,6 +46,7 @@
     "better-sqlite3": "^13.2.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
     "globals": "^17.15.1",
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",

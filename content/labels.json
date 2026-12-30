@@ -1,3 +1,86 @@
 {
-  "repeat": { "id": "Ulangi", "en": "Say it again" }
+  "repeat": {
+    "id": "Ulangi",
+    "en": "Say it again"
+  },
+  "next": {
+    "id": "Lanjut",
+    "en": "Next"
+  },
+  "change-explorer": {
+    "id": "Ganti penjelajah",
+    "en": "Change explorer"
+  },
+  "new-explorer": {
+    "id": "Baru",
+    "en": "New"
+  },
+  "guest": {
+    "id": "Tamu",
+    "en": "Guest"
+  },
+  "use-badge": {
+    "id": "Pakai lencana ini",
+    "en": "Use this badge"
+  },
+  "badge-leaf": {
+    "id": "Daun",
+    "en": "Leaf"
+  },
+  "badge-wave": {
+    "id": "Ombak",
+    "en": "Wave"
+  },
+  "badge-mountain": {
+    "id": "Gunung",
+    "en": "Mountain"
+  },
+  "badge-sun": {
+    "id": "Matahari",
+    "en": "Sun"
+  },
+  "badge-shell": {
+    "id": "Kerang",
+    "en": "Shell"
+  },
+  "badge-feather": {
+    "id": "Bulu",
+    "en": "Feather"
+  },
+  "badge-star": {
+    "id": "Bintang",
+    "en": "Star"
+  },
+  "badge-boat": {
+    "id": "Perahu",
+    "en": "Boat"
+  },
+  "colour-blue": {
+    "id": "biru",
+    "en": "blue"
+  },
+  "colour-red": {
+    "id": "merah",
+    "en": "red"
+  },
+  "colour-green": {
+    "id": "hijau",
+    "en": "green"
+  },
+  "colour-orange": {
+    "id": "jingga",
+    "en": "orange"
+  },
+  "colour-purple": {
+    "id": "ungu",
+    "en": "purple"
+  },
+  "colour-brown": {
+    "id": "cokelat",
+    "en": "brown"
+  },
+  "back": {
+    "id": "Kembali",
+    "en": "Back"
+  }
 }
