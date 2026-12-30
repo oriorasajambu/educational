@@ -54,9 +54,9 @@ One test file: `npx vitest run src/app.test.tsx`.
 - **Names:** `feature/`, `fix/`, `chore/`, `docs/`, `content/` or `hotfix/`, then a short name, like
   `feature/journal`.
 - **A change:** branch from `dev`, one pull request into `dev`, one change per pull request.
-- **A stack:** pull requests that build on each other are merged from the bottom up with a merge
-  commit. Delete each branch after its merge, so GitHub points the next one at `dev`. Squash only a
-  pull request that nothing is stacked on.
+- **Changes that build on each other:** every pull request still goes into `dev`, never into another
+  pull request's branch, and is merged with a merge commit. Its description links to the changes it
+  adds on top of the one before. Merged in any order, nothing gets lost.
 - **A promotion:** one pull request from `dev` to `main`, merged with a merge commit.
 - **An urgent fix:** `hotfix/...` from `main`, a pull request into `main`, then one back into `dev`.
 - **Only the owner merges**, promotes and changes repository settings.
