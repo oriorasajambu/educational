@@ -19,4 +19,4 @@ default when the `github-pages` environment is made. Changing the default later 
 ## Before version 0.1
 
 - [ ] Choose the picture tool, and check that every model it uses allows a public game
-- [ ] Find the second source for each fact about harimau, bekantan and jalak Bali
+- [ ] Ask the biology teacher about jalak Bali's home: the sources say savanna, not dry forest

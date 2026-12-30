@@ -1,0 +1,29 @@
+/** The shape of the files that `npm run content` writes from `content/`. */
+
+export interface Place {
+  id: string;
+  /** Too small to press on the map, so it is drawn enlarged in a bubble. */
+  bubble: boolean;
+}
+
+export interface Animal {
+  id: string;
+  scientificName: string;
+  habitat: string;
+  /** Every place where it lives. Each one is a right answer. */
+  places: string[];
+  /** The right food card. */
+  food: string;
+  /** Foods it never eats, the only ones that may be offered beside the right card. */
+  wrongFoods: string[];
+}
+
+export interface Facts {
+  places: Place[];
+  animals: Animal[];
+}
+
+/** Every sentence of the game in one language, like `animal.harimau.ask`. */
+export type Lines = Record<string, string>;
+
+export type Sources = { animal: string; title: string; publisher: string; url: string }[];

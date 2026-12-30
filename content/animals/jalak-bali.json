@@ -1,0 +1,101 @@
+{
+  "scientificName": "Leucopsar rothschildi",
+  "status": "sourced",
+  "habitat": "sabana",
+  "places": ["bali"],
+  "foods": {
+    "serangga": "main",
+    "buah": "also",
+    "biji": "also",
+    "cacing": "also",
+    "daging": "also",
+    "daun": "never",
+    "ikan": "never"
+  },
+  "questionName": {
+    "id": "curik",
+    "en": "blue-faced white myna"
+  },
+  "lines": {
+    "name": {
+      "id": "Jalak Bali",
+      "en": "Bali myna"
+    },
+    "ask": {
+      "id": "Di mana curik tinggal?",
+      "en": "Where does the blue-faced white myna live?"
+    },
+    "clue": {
+      "id": "Nama lengkapnya jalak Bali.",
+      "en": "Its full name is Bali myna."
+    },
+    "home": {
+      "id": "Betul! Jalak Bali tinggal di Bali.",
+      "en": "Yes! The Bali myna lives on Bali."
+    },
+    "ask-food": {
+      "id": "Curik makan apa?",
+      "en": "What does the myna eat?"
+    },
+    "food-clue": {
+      "id": "Makanannya kecil dan punya enam kaki.",
+      "en": "Its food is small and has six legs."
+    },
+    "eats": {
+      "id": "Betul! Jalak Bali makan serangga.",
+      "en": "Yes! Bali mynas eat insects."
+    },
+    "fun": {
+      "id": "Kulit di sekitar matanya biru.",
+      "en": "The skin around its eyes is blue."
+    },
+    "rarity": {
+      "id": "Jalak Bali langka. Banyak orang menjaganya.",
+      "en": "Bali mynas are rare. Many people look after them."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://louisvillezoo.org/animalsandplants/bali-myna/",
+      "title": "Bali myna",
+      "publisher": "Louisville Zoo",
+      "readOn": "2026-12-30",
+      "topics": ["place", "rarity"]
+    },
+    {
+      "url": "https://www.zoo.dk/en/animal-encyclopedia/bali-myna",
+      "title": "Bali myna",
+      "publisher": "Copenhagen Zoo",
+      "readOn": "2026-12-30",
+      "topics": ["place", "food", "fun", "rarity"]
+    },
+    {
+      "url": "https://animals.sandiegozoo.org/node/196",
+      "title": "Bali myna",
+      "publisher": "San Diego Zoo",
+      "readOn": "2026-12-30",
+      "topics": ["food"]
+    },
+    {
+      "url": "https://www.cambridge.org/core/journals/oryx/article/road-to-recovery-conservation-management-for-the-critically-endangered-bali-myna-shows-signs-of-success/F804B2368C5BFADFC697D48194001458",
+      "title": "The road to recovery: conservation management for the Critically Endangered Bali myna shows signs of success",
+      "publisher": "Oryx",
+      "readOn": "2026-12-30",
+      "topics": ["habitat"]
+    },
+    {
+      "url": "https://journal.ipb.ac.id/index.php/jpsl/article/download/19404/16628",
+      "title": "Populasi dan habitat jalak putih di Taman Nasional Bali Barat",
+      "publisher": "Jurnal Pengelolaan Sumberdaya Alam dan Lingkungan",
+      "readOn": "2026-12-30",
+      "topics": ["habitat"]
+    },
+    {
+      "url": "https://stlzoo.org/animals/birds/perching-birds/bali-mynah",
+      "title": "Bali mynah",
+      "publisher": "Saint Louis Zoo",
+      "readOn": "2026-12-30",
+      "topics": ["fun"]
+    }
+  ]
+}

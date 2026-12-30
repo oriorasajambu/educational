@@ -1,0 +1,79 @@
+{
+  "scientificName": "Nasalis larvatus",
+  "status": "sourced",
+  "habitat": "rawa-sungai",
+  "places": ["kalimantan"],
+  "foods": {
+    "daun": "main",
+    "buah": "also",
+    "biji": "also",
+    "serangga": "also",
+    "daging": "never",
+    "ikan": "never"
+  },
+  "questionName": {
+    "id": "bekantan",
+    "en": "proboscis monkey"
+  },
+  "lines": {
+    "name": {
+      "id": "Bekantan",
+      "en": "Proboscis monkey"
+    },
+    "ask": {
+      "id": "Di mana bekantan tinggal?",
+      "en": "Where does the proboscis monkey live?"
+    },
+    "clue": {
+      "id": "Cari pulau besar di tengah, dengan sungai yang panjang.",
+      "en": "Look for the big island in the middle, with long rivers."
+    },
+    "home": {
+      "id": "Betul! Bekantan tinggal di Kalimantan.",
+      "en": "Yes! The proboscis monkey lives on Kalimantan."
+    },
+    "ask-food": {
+      "id": "Bekantan makan apa?",
+      "en": "What does the proboscis monkey eat?"
+    },
+    "food-clue": {
+      "id": "Bekantan memetik yang hijau di pohon.",
+      "en": "It picks something green in the trees."
+    },
+    "eats": {
+      "id": "Betul! Bekantan makan daun muda.",
+      "en": "Yes! Proboscis monkeys eat young leaves."
+    },
+    "fun": {
+      "id": "Bekantan pandai berenang.",
+      "en": "Proboscis monkeys are good swimmers."
+    },
+    "rarity": {
+      "id": "Bekantan langka. Banyak orang menjaganya.",
+      "en": "Proboscis monkeys are rare. Many people look after them."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://primate.wisc.edu/primate-info-net/pin-factsheets/pin-factsheet-proboscis-monkey/",
+      "title": "Proboscis monkey",
+      "publisher": "Wisconsin National Primate Research Center",
+      "readOn": "2026-12-30",
+      "topics": ["place", "food", "habitat", "fun"]
+    },
+    {
+      "url": "https://animaldiversity.org/accounts/Nasalis_larvatus",
+      "title": "Nasalis larvatus",
+      "publisher": "Animal Diversity Web",
+      "readOn": "2026-12-30",
+      "topics": ["place", "habitat", "rarity"]
+    },
+    {
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/proboscis-monkey",
+      "title": "Proboscis monkey",
+      "publisher": "National Geographic",
+      "readOn": "2026-12-30",
+      "topics": ["food", "fun", "rarity"]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+import type { Database } from 'better-sqlite3';
+import type { Facts, Lines, Sources } from '../../src/games/satwa/content.ts';
+import type { Locale } from './read.ts';
+
+/** What the game needs to know, the same in every language. Drafts stay out. */
+export function exportFacts(db: Database): Facts {
+  const ids = (query: string) => db.prepare<string[], string>(query).pluck();
+  const placesOf = ids(
+    'SELECT place_id FROM animal_place JOIN place ON place.id = place_id WHERE animal_id = ? ORDER BY sort',
+  );
+  const foodsOf = ids(
+    'SELECT food_id FROM animal_food JOIN food ON food.id = food_id WHERE animal_id = ? AND role = ? ORDER BY sort',
+  );
+  const animals = db
+    .prepare<[], { id: string; scientificName: string; habitat: string }>(
+      `SELECT id, scientific_name AS scientificName, habitat_id AS habitat
+       FROM animal WHERE status <> 'draft' ORDER BY id`,
+    )
+    .all();
+
+  return {
+    places: db
+      .prepare<[], { id: string; bubble: number }>('SELECT id, bubble FROM place ORDER BY sort')
+      .all()
+      .map(({ id, bubble }) => ({ id, bubble: bubble === 1 })),
+    animals: animals.map((animal) => {
+      const [food] = foodsOf.all(animal.id, 'main');
+      if (!food) throw new Error(`${animal.id} has no main food`);
+      return {
+        ...animal,
+        places: placesOf.all(animal.id),
+        food,
+        wrongFoods: foodsOf.all(animal.id, 'never'),
+      };
+    }),
+  };
+}
+
+export function exportLines(db: Database, locale: Locale): Lines {
+  const rows = db
+    .prepare<[Locale], [string, string]>(
+      'SELECT id, caption FROM line WHERE locale = ? ORDER BY id',
+    )
+    .raw()
+    .all(locale);
+  return Object.fromEntries(rows);
+}
+
+export function exportSources(db: Database): Sources {
+  return db
+    .prepare<[], Sources[number]>(
+      `SELECT DISTINCT animal_id AS animal, title, publisher, url
+       FROM fact_source JOIN source ON url = source_url JOIN animal ON animal.id = animal_id
+       WHERE status <> 'draft' ORDER BY animal, publisher`,
+    )
+    .all();
+}

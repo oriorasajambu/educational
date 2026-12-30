@@ -1,0 +1,38 @@
+{
+  "who": {
+    "id": "Siapa yang bermain?",
+    "en": "Who is playing?"
+  },
+  "pick-badge": {
+    "id": "Pilih lencanamu!",
+    "en": "Pick your badge!"
+  },
+  "camp": {
+    "id": "Ayo, mulai ekspedisi!",
+    "en": "Let’s start an expedition!"
+  },
+  "glow-place": {
+    "id": "Lihat, pulau ini menyala. Ketuk, ya!",
+    "en": "Look, this island is glowing. Tap it!"
+  },
+  "glow-food": {
+    "id": "Lihat, yang ini menyala. Ketuk, ya!",
+    "en": "Look, this one is glowing. Tap it!"
+  },
+  "journal": {
+    "id": "Buku penjelajahmu.",
+    "en": "Your explorer’s journal."
+  },
+  "end": {
+    "id": "Hebat! Semua satwa ini ada di bukumu.",
+    "en": "Well done! All these animals are in your journal."
+  },
+  "turn": {
+    "id": "Putar ponselmu, ya!",
+    "en": "Turn your phone, please!"
+  },
+  "fetch-grown-up": {
+    "id": "Panggil orang dewasa, ya!",
+    "en": "Please fetch a grown-up!"
+  }
+}

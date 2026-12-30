@@ -1,0 +1,98 @@
+{
+  "scientificName": "Panthera tigris sumatrae",
+  "status": "sourced",
+  "habitat": "hutan-hujan",
+  "places": ["sumatra"],
+  "foods": {
+    "daging": "main",
+    "ikan": "also",
+    "biji": "never",
+    "cacing": "never"
+  },
+  "questionName": {
+    "id": "harimau",
+    "en": "tiger"
+  },
+  "lines": {
+    "name": {
+      "id": "Harimau Sumatra",
+      "en": "Sumatran tiger"
+    },
+    "ask": {
+      "id": "Di mana harimau tinggal?",
+      "en": "Where does the tiger live?"
+    },
+    "clue": {
+      "id": "Nama lengkapnya harimau Sumatra.",
+      "en": "Its full name is Sumatran tiger."
+    },
+    "home": {
+      "id": "Betul! Harimau Sumatra tinggal di Sumatra.",
+      "en": "Yes! The Sumatran tiger lives on Sumatra."
+    },
+    "ask-food": {
+      "id": "Harimau makan apa?",
+      "en": "What does the tiger eat?"
+    },
+    "food-clue": {
+      "id": "Gigi harimau panjang dan tajam.",
+      "en": "A tiger has long, sharp teeth."
+    },
+    "eats": {
+      "id": "Betul! Harimau makan daging, seperti babi hutan dan rusa.",
+      "en": "Yes! Tigers eat meat, like wild boar and deer."
+    },
+    "fun": {
+      "id": "Belang setiap harimau berbeda.",
+      "en": "Every tiger has its own stripes."
+    },
+    "rarity": {
+      "id": "Harimau Sumatra langka. Banyak orang menjaganya.",
+      "en": "Sumatran tigers are rare. Many people look after them."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.ifaw.org/international/animals/sumatran-tigers",
+      "title": "Sumatran tigers",
+      "publisher": "IFAW",
+      "readOn": "2026-12-30",
+      "topics": ["place", "food", "habitat", "rarity"]
+    },
+    {
+      "url": "https://lazoo.org/explore-your-zoo/our-animals/mammals/sumatran-tiger/",
+      "title": "Sumatran Tiger",
+      "publisher": "Los Angeles Zoo",
+      "readOn": "2026-12-30",
+      "topics": ["place"]
+    },
+    {
+      "url": "https://nationalzoo.si.edu/node/6875",
+      "title": "Tiger",
+      "publisher": "Smithsonian's National Zoo",
+      "readOn": "2026-12-30",
+      "topics": ["food", "fun"]
+    },
+    {
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/sumatran-tiger",
+      "title": "Sumatran tiger",
+      "publisher": "National Geographic",
+      "readOn": "2026-12-30",
+      "topics": ["habitat"]
+    },
+    {
+      "url": "https://carolinatigerrescue.org/newsroom/all-tigers-have-different-stripes/",
+      "title": "All tigers have different stripes",
+      "publisher": "Carolina Tiger Rescue",
+      "readOn": "2026-12-30",
+      "topics": ["fun"]
+    },
+    {
+      "url": "https://zsl.org/what-we-do/species/sumatran-tiger",
+      "title": "Sumatran tiger",
+      "publisher": "Zoological Society of London",
+      "readOn": "2026-12-30",
+      "topics": ["rarity"]
+    }
+  ]
+}

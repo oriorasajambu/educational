@@ -1,0 +1,20 @@
+{
+  "hutan-hujan": {
+    "here": {
+      "id": "Ini hutan hujan.",
+      "en": "This is the rainforest."
+    }
+  },
+  "rawa-sungai": {
+    "here": {
+      "id": "Ini rawa sungai.",
+      "en": "This is the river swamp."
+    }
+  },
+  "sabana": {
+    "here": {
+      "id": "Ini sabana.",
+      "en": "This is the savanna."
+    }
+  }
+}
