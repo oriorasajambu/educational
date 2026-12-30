@@ -157,6 +157,7 @@ describe('what the site gets', () => {
     expect(exportFacts(db).animals.find(({ id }) => id === 'jalak-bali')).toEqual({
       id: 'jalak-bali',
       scientificName: 'Leucopsar rothschildi',
+      names: { id: 'Jalak Bali', en: 'Bali myna' },
       habitat: 'sabana',
       places: ['bali'],
       food: 'serangga',

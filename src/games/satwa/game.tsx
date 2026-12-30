@@ -2,10 +2,11 @@ import { useState } from 'preact/hooks';
 import type { Explorer } from '../../core/explorers';
 import type { Locale } from '../../core/locale';
 import type { Storage } from '../../core/storage';
-import type { Answer } from './engine/history';
+import { foundAnimals, resultsOf, type Answer } from './engine/history';
 import { Expedition } from './expedition';
 import { Camp } from './screens/camp';
 import { Explorers } from './screens/explorers';
+import { Journal } from './screens/journal';
 import { NewExplorer } from './screens/new-explorer';
 
 interface Props {
@@ -18,58 +19,84 @@ interface Props {
 }
 
 /** Which screen shows, and what each one leads to. */
-export function Game({ storage, locale, explorer, onPlay }: Props) {
-  const [picking, setPicking] = useState(false);
-  const [travelling, setTravelling] = useState(false);
+export function Game({ explorer, ...props }: Props) {
+  if (!explorer) return <WhoPlays {...props} />;
+  // The key makes sure that nothing of one child is left when another one plays.
+  return <Playing key={explorer.id} explorer={explorer} {...props} />;
+}
 
-  if (explorer && travelling) {
+function WhoPlays({ storage, locale, onPlay }: Omit<Props, 'explorer'>) {
+  const [isNew, setIsNew] = useState(false);
+  if (!isNew)
     return (
-      <Expedition
-        storage={storage}
-        explorer={explorer}
-        onEnd={() => {
-          setTravelling(false);
-        }}
-      />
-    );
-  }
-  if (explorer) {
-    return (
-      <Camp
-        explorer={explorer}
-        onStart={() => {
-          setTravelling(true);
-        }}
-        onLeave={() => {
-          onPlay(null);
-        }}
-      />
-    );
-  }
-  if (picking) {
-    return (
-      <NewExplorer
+      <Explorers
         explorers={storage.explorers()}
-        onDone={(look) => {
-          const created = { id: crypto.randomUUID(), locale, ...look };
-          storage.saveExplorer(created);
-          setPicking(false);
-          onPlay(created);
-        }}
-        onBack={() => {
-          setPicking(false);
+        locale={locale}
+        onChoose={onPlay}
+        onNew={() => {
+          setIsNew(true);
         }}
       />
     );
-  }
   return (
-    <Explorers
+    <NewExplorer
       explorers={storage.explorers()}
-      locale={locale}
-      onChoose={onPlay}
-      onNew={() => {
-        setPicking(true);
+      onDone={(look) => {
+        const created = { id: crypto.randomUUID(), locale, ...look };
+        storage.saveExplorer(created);
+        onPlay(created);
+      }}
+      onBack={() => {
+        setIsNew(false);
       }}
     />
   );
+}
+
+type Place = { at: 'camp' } | { at: 'journal' } | { at: 'expedition'; trip: string };
+
+function Playing({ storage, explorer, onPlay }: Props & { explorer: Explorer }) {
+  const [place, setPlace] = useState<Place>({ at: 'camp' });
+  const toCamp = () => {
+    setPlace({ at: 'camp' });
+  };
+  const toJournal = () => {
+    setPlace({ at: 'journal' });
+  };
+  const toExpedition = () => {
+    setPlace({ at: 'expedition', trip: crypto.randomUUID() });
+  };
+
+  switch (place.at) {
+    case 'camp':
+      return (
+        <Camp
+          explorer={explorer}
+          onStart={toExpedition}
+          onJournal={toJournal}
+          onLeave={() => {
+            onPlay(null);
+          }}
+        />
+      );
+    case 'journal':
+      return (
+        <Journal
+          found={foundAnimals(resultsOf(storage.answersOf(explorer)))}
+          explorer={explorer}
+          onHome={toCamp}
+        />
+      );
+    case 'expedition':
+      return (
+        <Expedition
+          key={place.trip}
+          storage={storage}
+          explorer={explorer}
+          onHome={toCamp}
+          onJournal={toJournal}
+          onAgain={toExpedition}
+        />
+      );
+  }
 }

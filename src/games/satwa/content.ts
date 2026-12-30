@@ -1,3 +1,5 @@
+import type { Locale } from '../../core/locale.ts';
+
 /** The shape of the files that `npm run content` writes from `content/`. */
 
 export interface Place {
@@ -11,6 +13,8 @@ export interface Place {
 export interface Animal {
   id: string;
   scientificName: string;
+  /** The full name, which the journal shows and says in every language. */
+  names: Record<Locale, string>;
   habitat: string;
   /** Every place where it lives. Each one is a right answer. */
   places: string[];

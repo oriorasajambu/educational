@@ -1,4 +1,4 @@
-import { Press } from './drawing/buttons';
+import { LiveWords, Press } from './drawing/buttons';
 import { Words } from './drawing/words';
 import { useSaying, useSpeech } from './speech';
 import { colour, outline } from './theme';
@@ -51,11 +51,7 @@ export function TurnTheScreen() {
           {caption}
         </Words>
       </Press>
-      <foreignObject width={1} height={1}>
-        <p class="sr-only" aria-live="polite">
-          {caption}
-        </p>
-      </foreignObject>
+      <LiveWords>{caption}</LiveWords>
     </svg>
   );
 }

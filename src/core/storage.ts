@@ -25,6 +25,8 @@ export interface Storage<Answer> {
   saveExplorer: (explorer: Explorer) => void;
   addAnswer: (explorer: Explorer, answer: Answer) => void;
   removeExplorer: (explorer: Explorer) => void;
+  /** Asks the browser not to clear this game when it needs room. */
+  keep: (explorer: Explorer) => void;
   /** False once something could not be written. The grown-ups page says so. */
   isSaving: () => boolean;
   /** Settles when everything so far has been written, or has failed. */
@@ -83,6 +85,12 @@ export async function openStorage<Answer extends { id: string }>(): Promise<Stor
       remember(explorer.id, answer);
       if (isGuest(explorer)) return;
       write((open) => open.put('answers', { id: answer.id, explorer: explorer.id, answer }));
+    },
+
+    keep(explorer) {
+      if (isGuest(explorer) || !('storage' in navigator)) return;
+      // Whatever the browser answers, the game goes on.
+      navigator.storage.persist().catch(() => false);
     },
 
     removeExplorer({ id }) {

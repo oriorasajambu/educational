@@ -9,7 +9,7 @@ export interface QuestionProps {
   explorer: Explorer;
   onPick: (choice: string) => void;
   onNext: () => void;
-  onLeave: () => void;
+  onHome: () => void;
 }
 
 /** Says what goes with the question as it stands now, and once more if the child stays quiet. */

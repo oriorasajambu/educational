@@ -13,6 +13,7 @@ const STEPS: Step[] = [1, 2, 3];
 const animal = (id: string, places: string[]): Animal => ({
   id,
   scientificName: id,
+  names: { id, en: id },
   habitat: 'hutan-hujan',
   places,
   food: 'buah',

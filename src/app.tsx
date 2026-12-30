@@ -24,7 +24,10 @@ export function App({ storage, locale: ofDevice, sound = true, captions = true }
   const locale = explorer?.locale ?? ofDevice;
   const lines = useLines(locale);
   const upright = useUpright();
-  const voice = useMemo(() => createVoice((line) => recordingOf(locale, line)), [locale]);
+  const voice = useMemo(
+    () => createVoice((line, spoken = locale) => recordingOf(spoken, line)),
+    [locale],
+  );
 
   useEffect(() => {
     voice.setMuted(!sound);
@@ -45,7 +48,7 @@ export function App({ storage, locale: ofDevice, sound = true, captions = true }
   }, [locale]);
 
   if (!lines) return null;
-  const speech = { lines, voice, captions };
+  const speech = { locale, lines, voice, captions };
   return (
     <main>
       <h1 class="sr-only">Ekspedisi Satwa Nusantara</h1>

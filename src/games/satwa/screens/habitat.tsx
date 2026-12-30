@@ -41,7 +41,7 @@ const LAYOUT: Record<
 const MOST_CARDS = 3;
 
 /** What does this animal eat? The child taps a card, or drags it to the animal. */
-export function HabitatScreen({ question, explorer, onPick, onNext, onLeave }: QuestionProps) {
+export function HabitatScreen({ question, explorer, onPick, onNext, onHome }: QuestionProps) {
   const { kind, w, h } = useStage();
   const { words } = useSpeech();
   const { caption, repeat } = useQuestion(question);
@@ -114,7 +114,7 @@ export function HabitatScreen({ question, explorer, onPick, onNext, onLeave }: Q
       )}
 
       <Caption>{caption}</Caption>
-      <HomeButton explorer={explorer} onPress={onLeave} />
+      <HomeButton explorer={explorer} onPress={onHome} />
       <EarButton onPress={repeat} />
     </>
   );

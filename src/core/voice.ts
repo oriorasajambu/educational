@@ -1,3 +1,5 @@
+import type { Locale } from './locale';
+
 /** A few silent samples. Playing them on the first tap lets a phone play sounds from then on. */
 const SILENCE =
   'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
@@ -5,9 +7,10 @@ const SILENCE =
 export interface Voice {
   /**
    * Says some lines one after the other, and stops whatever was being said. The answer stops these
-   * lines, and does nothing once something else is being said.
+   * lines, and does nothing once something else is being said. Another language than that of the
+   * game is for the names in the journal.
    */
-  say: (lines: readonly string[]) => () => void;
+  say: (lines: readonly string[], locale?: Locale) => () => void;
   stop: () => void;
   setMuted: (muted: boolean) => void;
 }
@@ -17,7 +20,7 @@ export interface Voice {
  * caption is on the screen anyway. Nothing plays before `unlock`, which has to run in a tap.
  */
 export function createVoice(
-  recordingOf: (line: string) => string | undefined,
+  recordingOf: (line: string, locale?: Locale) => string | undefined,
   audio: HTMLAudioElement = new Audio(),
 ): Voice & { unlock: () => void } {
   let current = new AbortController();
@@ -41,9 +44,13 @@ export function createVoice(
       audio.play().catch(done);
     });
 
-  const sayAll = async (lines: readonly string[], signal: AbortSignal) => {
+  const sayAll = async (
+    lines: readonly string[],
+    locale: Locale | undefined,
+    signal: AbortSignal,
+  ) => {
     for (const line of lines) {
-      const url = recordingOf(line);
+      const url = recordingOf(line, locale);
       if (url) await playToEnd(url, signal);
       if (signal.aborted) return;
     }
@@ -51,11 +58,11 @@ export function createVoice(
 
   return {
     stop,
-    say(lines) {
+    say(lines, locale) {
       stop();
       const mine = new AbortController();
       current = mine;
-      if (unlocked && !muted) void sayAll(lines, mine.signal);
+      if (unlocked && !muted) void sayAll(lines, locale, mine.signal);
       return () => {
         if (current === mine) stop();
       };
