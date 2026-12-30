@@ -57,7 +57,8 @@ export function fitWords(words: string, width: number, height: number, size: num
   // Even the rows out, so no word is left alone on the last one.
   for (let narrower = width; rows.length > 1; narrower *= 0.97) {
     const even = wrap(words, narrower * 0.97, fitted);
-    if (even.length > rows.length) break;
+    const tooNarrow = even.some((row) => measureWords(row, fitted) > narrower * 0.97);
+    if (even.length > rows.length || tooNarrow) break;
     rows = even;
   }
   return { rows, size: fitted };

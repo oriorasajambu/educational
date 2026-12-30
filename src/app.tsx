@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Explorer } from './core/explorers';
 import type { Locale } from './core/locale';
 import { SpeechProvider } from './core/speech';
-import { Stage } from './core/stage';
+import { Stage, useUpright } from './core/stage';
 import type { Storage } from './core/storage';
+import { TurnTheScreen } from './core/turn';
 import { createVoice } from './core/voice';
 import type { Lines } from './games/satwa/content';
 import type { Answer } from './games/satwa/engine/history';
@@ -22,6 +23,7 @@ export function App({ storage, locale: ofDevice, sound = true, captions = true }
   const [explorer, setExplorer] = useState<Explorer | null>(null);
   const locale = explorer?.locale ?? ofDevice;
   const lines = useLines(locale);
+  const upright = useUpright();
   const voice = useMemo(() => createVoice((line) => recordingOf(locale, line)), [locale]);
 
   useEffect(() => {
@@ -43,15 +45,22 @@ export function App({ storage, locale: ofDevice, sound = true, captions = true }
   }, [locale]);
 
   if (!lines) return null;
+  const speech = { lines, voice, captions };
   return (
-    <SpeechProvider lines={lines} voice={voice} captions={captions}>
-      <main>
-        <h1 class="sr-only">Ekspedisi Satwa Nusantara</h1>
-        <Stage>
+    <main>
+      <h1 class="sr-only">Ekspedisi Satwa Nusantara</h1>
+      {/* A game that is going on waits behind the request to turn the screen. */}
+      <SpeechProvider {...speech} hushed={upright}>
+        <Stage hidden={upright}>
           <Game storage={storage} locale={ofDevice} explorer={explorer} onPlay={setExplorer} />
         </Stage>
-      </main>
-    </SpeechProvider>
+      </SpeechProvider>
+      {upright && (
+        <SpeechProvider {...speech}>
+          <TurnTheScreen />
+        </SpeechProvider>
+      )}
+    </main>
   );
 }
 

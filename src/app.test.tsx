@@ -5,6 +5,8 @@ import { App } from './app';
 import type { Explorer } from './core/explorers';
 import { openStorage, type Storage } from './core/storage';
 import type { Answer } from './games/satwa/engine/history';
+import facts from './games/satwa/generated/facts.json';
+import linesId from './games/satwa/generated/lines.id.json';
 
 let storage: Storage<Answer>;
 beforeEach(async () => {
@@ -23,6 +25,16 @@ afterEach(async () => {
 const button = (name: string) => screen.findByRole('button', { name });
 const press = async (name: string) => fireEvent.click(await button(name));
 const wave: Explorer = { id: 'a', badge: 'wave', colour: 'blue', locale: 'en' };
+
+const lines: Record<string, string> = linesId;
+const said = () => document.querySelector('[aria-live]')?.textContent;
+/** The animal on the screen, read from the question. */
+const askedAnimal = () => {
+  const found = facts.animals.find(({ id }) => said() === lines[`animal.${id}.ask`]);
+  if (!found) throw new Error(`No animal is asked for: ${said() ?? ''}`);
+  return found;
+};
+const nameOf = (place: string) => lines[`place.${place}.name`] ?? '';
 
 describe('App', () => {
   it('shows everything in the chosen language, and changes all of it', async () => {
@@ -109,5 +121,74 @@ describe('App', () => {
     expect(await button('Ombak, cokelat')).toBeDefined();
     expect(screen.queryByRole('button', { name: 'Baru' })).toBeNull();
     expect(await button('Tamu')).toBeDefined();
+  });
+});
+
+describe('an expedition', () => {
+  const start = async (explorer: Explorer) => {
+    storage.saveExplorer(explorer);
+    render(<App storage={storage} locale="id" />);
+    await press('Ombak, biru');
+    await press('Mulai ekspedisi');
+  };
+
+  it('asks about each animal, and saves every pick', async () => {
+    const explorer: Explorer = { ...wave, locale: 'id' };
+    await start(explorer);
+    const asked: string[] = [];
+    while (asked.length < facts.animals.length) {
+      const { id, places } = askedAnimal();
+      asked.push(id);
+      const wrong = facts.places.find(
+        (place) =>
+          !places.includes(place.id) &&
+          screen.queryByRole('button', { name: nameOf(place.id) }) !== null,
+      );
+      if (!wrong) throw new Error('There is no wrong island');
+      await press(nameOf(wrong.id));
+      expect(said()).toBe(lines[`place.${wrong.id}.miss`]);
+      expect((await button(nameOf(wrong.id))).getAttribute('aria-disabled')).toBe('true');
+      await press(nameOf(wrong.id));
+
+      await press(nameOf(places[0] ?? ''));
+      expect(said()).toBe(lines[`animal.${id}.home`]);
+      await press('Lanjut');
+    }
+    expect(await button('Mulai ekspedisi')).toBeDefined();
+    expect(asked.sort()).toEqual(facts.animals.map(({ id }) => id));
+
+    await storage.written();
+    const saved = (await openStorage<Answer>()).answersOf(explorer);
+    expect(saved).toHaveLength(2 * facts.animals.length);
+    expect(new Set(saved.map(({ round }) => round)).size).toBe(facts.animals.length);
+    expect(saved.map(({ right, attempt }) => right === (attempt === 2))).not.toContain(false);
+  });
+
+  it('can be left at any moment', async () => {
+    await start({ ...wave, locale: 'id' });
+    await press('Ke kemah');
+    expect(await button('Mulai ekspedisi')).toBeDefined();
+  });
+
+  it('waits behind the request to turn the screen', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    vi.stubGlobal('innerWidth', 800);
+    vi.stubGlobal('innerHeight', 360);
+    await start({ ...wave, locale: 'id' });
+    const question = said();
+
+    vi.stubGlobal('innerWidth', 360);
+    vi.stubGlobal('innerHeight', 800);
+    fireEvent(window, new Event('resize'));
+    expect(await screen.findByText('Putar layarnya, ya!', { selector: 'p' })).toBeDefined();
+    expect(document.querySelector('svg')?.classList.contains('invisible')).toBe(true);
+
+    vi.stubGlobal('innerWidth', 800);
+    vi.stubGlobal('innerHeight', 360);
+    fireEvent(window, new Event('resize'));
+    await waitFor(() => {
+      expect(screen.queryByText('Putar layarnya, ya!', { selector: 'p' })).toBeNull();
+    });
+    expect(said()).toBe(question);
   });
 });

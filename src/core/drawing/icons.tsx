@@ -22,6 +22,13 @@ export const icons = {
   next: <path d="M34 20L78 50L34 80Z" fill={colour.ink} {...outline(10)} />,
   back: <path d="M66 20L22 50L66 80Z" fill={colour.ink} {...outline(10)} />,
   plus: <path d="M50 22V78M22 50H78" fill="none" {...outline(14)} />,
+  boat: (
+    <>
+      <path d="M46 14V62H16Z" fill={colour.white} {...outline(6)} />
+      <path d="M56 24V62H82Z" fill={colour.coral} {...outline(6)} />
+      <path d="M12 68H90L76 88H26Z" fill={colour.bark} {...outline(6)} />
+    </>
+  ),
 } satisfies Record<string, JSX.Element>;
 
 export type Icon = keyof typeof icons;

@@ -30,7 +30,8 @@ One test file: `npx vitest run src/app.test.tsx`.
 | `src/core/`        | Shared parts: language, sound, profiles, saving, grown-ups, offline | Yes    |
 | `src/games/satwa/` | This game: rules, screens, settings                                 | Yes    |
 | `content/`         | Animal facts and every spoken line, as text files                   | Yes    |
-| `public/art/`      | Pictures                                                            | 0.1    |
+| `public/art/`      | Pictures, each named after the id of what it shows                  | Yes    |
+| `art/`             | Where every picture comes from, and its licence                     | Yes    |
 | `public/voice/`    | Sound files, one folder per language                                | 0.1    |
 | `tools/`           | Scripts for development and the build                               | Yes    |
 | `e2e/`             | Browser tests                                                       | Yes    |
@@ -83,6 +84,8 @@ One test file: `npx vitest run src/app.test.tsx`.
   of its kind: phone, tablet or panel.
 - Spoken lines and labels live in `content/`, never in the code. `useSaying` says a line and gives
   its caption, and `Press` makes a drawing work as a button for touch, mouse and keyboard.
+- Something that moves by itself or by a finger gets a class in `src/styles.css`, which also stops it
+  for people who ask for less movement.
 - Colours come from `src/core/theme.ts`. Only the pictures of animals and places add their own.
 - Every pull request's **Browser** check attaches `screens`: pictures from real browsers.
 
@@ -114,4 +117,4 @@ One test file: `npx vitest run src/app.test.tsx`.
 - Ask a child for a name, age or photo, or write about a real child anywhere in this repository.
 - Commit keys, tokens or the built database.
 - Delete storage that isn't named `ekspedisi-satwa`. Other games share this web address.
-- Add a picture or a voice without noting where it came from and its licence.
+- Add a picture or a voice without noting in `art/CREDITS.md` where it came from and its licence.

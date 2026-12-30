@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { Animal, Facts } from '../content';
 import realFacts from '../generated/facts.json';
 import { countClashes, EXPEDITION_LENGTH, orders, planExpedition } from './expedition';
+import linesEn from '../generated/lines.en.json';
+import linesId from '../generated/lines.id.json';
 import { foundAnimals, resultsOf, stepOf, type Answer, type Result } from './history';
+import { lineFor } from './line';
 import { createRandom } from './random';
 import { askFood, askPlace, CHOICES, pick, type Question, type Step } from './round';
 
@@ -56,6 +59,7 @@ describe('a question', () => {
   });
 
   it('is always fair, in thousands of random games', () => {
+    const unfair: string[] = [];
     for (let seed = 0; seed < 2000; seed++) {
       const random = createRandom(seed);
       for (const step of STEPS)
@@ -64,8 +68,7 @@ describe('a question', () => {
           const food = askFood(one, step, random);
           const wrongPlaces = place.choices.filter((choice) => !place.right.includes(choice));
           const wrongFoods = food.choices.filter((choice) => choice !== one.food);
-          // One comparison a round keeps thousands of rounds fast.
-          expect([
+          const fair = [
             place.choices.length === CHOICES[step].place,
             new Set(place.choices).size === place.choices.length,
             place.right.length > 0,
@@ -73,9 +76,13 @@ describe('a question', () => {
             food.right.join() === one.food,
             food.choices.length === Math.min(CHOICES[step].food, one.wrongFoods.length + 1),
             wrongFoods.every((choice) => one.wrongFoods.includes(choice)),
-          ]).not.toContain(false);
+          ];
+          if (fair.includes(false))
+            unfair.push(`seed ${String(seed)}, step ${String(step)}, ${one.id}: ${fair.join()}`);
         }
     }
+    // One comparison for all of them, because thousands take seconds.
+    expect(unfair).toEqual([]);
   });
 
   it('puts the right card in every position', () => {
@@ -85,6 +92,40 @@ describe('a question', () => {
       askFood(harimau, 3, createRandom(seed)).choices.indexOf(harimau.food),
     );
     expect(new Set(positions)).toEqual(new Set([0, 1, 2]));
+  });
+});
+
+describe('the line for a question', () => {
+  it('exists in both languages, whatever the child picks', () => {
+    for (const lines of [linesId, linesEn])
+      for (const one of realFacts.animals)
+        for (const step of STEPS)
+          for (const first of [
+            askPlace(one, realFacts, step, createRandom(step)),
+            askFood(one, step, createRandom(step)),
+          ]) {
+            const { choices, right } = first;
+            const wrong = choices.filter((choice) => !right.includes(choice));
+            const moments = [
+              first,
+              ...choices.map((choice) => pickAll(first, [choice])),
+              ...[1, 2, 3].map((misses) => pickAll(first, wrong.slice(0, misses))),
+            ];
+            for (const moment of moments) expect(lines).toHaveProperty([lineFor(moment)]);
+          }
+  });
+
+  it('follows the help the child gets', () => {
+    const [bekantan] = realFacts.animals;
+    if (!bekantan) throw new Error('no animals');
+    const first = askPlace(bekantan, realFacts, 3, createRandom(1));
+    const picks = ['jawa', 'bali', 'papua', 'kalimantan'];
+    expect(picks.map((_, i) => lineFor(pickAll(first, picks.slice(0, i + 1))))).toEqual([
+      'place.jawa.miss',
+      'animal.bekantan.clue',
+      'phrase.glow-place',
+      'animal.bekantan.home',
+    ]);
   });
 });
 

@@ -40,4 +40,89 @@
     outline-offset: 2px;
     border-radius: 12px;
   }
+  .press[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  /* An animal that a child can drag. */
+  .drag {
+    cursor: grab;
+    transition: transform 0.25s ease-out;
+  }
+  .drag-held {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  /* Right pops up, wrong sinks, and the answer that glows keeps beating. */
+  .pop,
+  .sink,
+  .point,
+  .turning {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .pop {
+    animation: pop 0.32s ease-out;
+  }
+  .sink {
+    animation: sink 0.4s ease-out;
+  }
+  .glow {
+    animation: glow 1.5s ease-in-out infinite;
+  }
+  .point {
+    animation: point 1.5s ease-in-out infinite;
+  }
+  .turning {
+    animation: turning 2.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drag,
+    .pop,
+    .sink,
+    .glow,
+    .point,
+    .turning {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.07);
+  }
+}
+@keyframes sink {
+  30% {
+    transform: translateY(-4%);
+  }
+  70% {
+    transform: translateY(5%);
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes point {
+  50% {
+    transform: translateY(8%);
+  }
+}
+@keyframes turning {
+  30% {
+    transform: rotate(0deg);
+  }
+  65%,
+  100% {
+    transform: rotate(90deg);
+  }
 }
