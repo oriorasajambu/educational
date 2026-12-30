@@ -17,6 +17,8 @@ const HELP: readonly Help[] = ['none', 'retry', 'clue', 'glow'];
 /** One question about one animal: where it lives, or what it eats. */
 export interface Question {
   animal: string;
+  /** Where the animal lives. The food question is asked there. */
+  habitat: string;
   phase: Phase;
   choices: string[];
   /** Every choice that is right. An animal can live in more than one place. */
@@ -61,6 +63,7 @@ export function askFood(animal: Animal, step: Step, random: Random): Question {
 function question(animal: Animal, phase: Phase, choices: string[], right: string[]): Question {
   return {
     animal: animal.id,
+    habitat: animal.habitat,
     phase,
     choices,
     right: right.filter((choice) => choices.includes(choice)),
@@ -93,4 +96,18 @@ export function pick(
     },
     picked: { choice, right: false, attempt },
   };
+}
+
+/**
+ * How a choice looks. `open` can be picked, `gone` was picked and wrong, `glowing` is the answer
+ * after 3 misses, `found` is right, and `quiet` no longer matters.
+ */
+export type ChoiceState = 'open' | 'gone' | 'glowing' | 'found' | 'quiet';
+
+export function stateOf({ solved, removed, help, right }: Question, choice: string): ChoiceState {
+  const isRight = right.includes(choice);
+  // An animal that lives in two places lights up both.
+  if (solved !== null) return isRight ? 'found' : 'quiet';
+  if (removed.includes(choice)) return 'gone';
+  return help === 'glow' && isRight ? 'glowing' : 'open';
 }

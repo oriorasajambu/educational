@@ -35,6 +35,7 @@ const askedAnimal = () => {
   return found;
 };
 const nameOf = (place: string) => lines[`place.${place}.name`] ?? '';
+const foodName = (food: string) => lines[`food.${food}.name`] ?? '';
 
 describe('App', () => {
   it('shows everything in the chosen language, and changes all of it', async () => {
@@ -132,12 +133,12 @@ describe('an expedition', () => {
     await press('Mulai ekspedisi');
   };
 
-  it('asks about each animal, and saves every pick', async () => {
+  it('finds and feeds each animal, and saves every pick', async () => {
     const explorer: Explorer = { ...wave, locale: 'id' };
     await start(explorer);
     const asked: string[] = [];
     while (asked.length < facts.animals.length) {
-      const { id, places } = askedAnimal();
+      const { id, places, habitat, food, wrongFoods } = askedAnimal();
       asked.push(id);
       const wrong = facts.places.find(
         (place) =>
@@ -153,13 +154,26 @@ describe('an expedition', () => {
       await press(nameOf(places[0] ?? ''));
       expect(said()).toBe(lines[`animal.${id}.home`]);
       await press('Lanjut');
+
+      expect(said()).toBe(
+        [lines[`habitat.${habitat}.here`], lines[`animal.${id}.ask-food`]].join(' '),
+      );
+      const wrongFood = wrongFoods.find((one) =>
+        screen.queryByRole('button', { name: foodName(one) }),
+      );
+      if (!wrongFood) throw new Error('There is no wrong food');
+      await press(foodName(wrongFood));
+      expect(said()).toBe(lines[`food.${wrongFood}.miss`]);
+      await press(foodName(food));
+      expect(said()).toBe(lines[`animal.${id}.eats`]);
+      await press('Lanjut');
     }
     expect(await button('Mulai ekspedisi')).toBeDefined();
     expect(asked.sort()).toEqual(facts.animals.map(({ id }) => id));
 
     await storage.written();
     const saved = (await openStorage<Answer>()).answersOf(explorer);
-    expect(saved).toHaveLength(2 * facts.animals.length);
+    expect(saved).toHaveLength(4 * facts.animals.length);
     expect(new Set(saved.map(({ round }) => round)).size).toBe(facts.animals.length);
     expect(saved.map(({ right, attempt }) => right === (attempt === 2))).not.toContain(false);
   });

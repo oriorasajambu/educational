@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import type { useDrag } from '../drag';
 import type { Explorer } from '../explorers';
 import { useSpeech } from '../speech';
 import { useStage, type Kind } from '../stage';
@@ -14,11 +15,13 @@ interface PressProps {
   /** Stays in place and keeps the keyboard focus, but does nothing. */
   disabled?: boolean;
   onPress: () => void;
+  /** For a button that can be dragged too. */
+  drag?: ReturnType<typeof useDrag>['handlers'] | undefined;
   children: ComponentChildren;
 }
 
 /** Makes a drawing work as a button, for a finger, a mouse, a keyboard and a screen reader. */
-export function Press({ label, pressed, disabled, onPress, children }: PressProps) {
+export function Press({ label, pressed, disabled, onPress, drag, children }: PressProps) {
   const press = () => {
     if (!disabled) onPress();
   };
@@ -30,6 +33,7 @@ export function Press({ label, pressed, disabled, onPress, children }: PressProp
       aria-label={label}
       aria-pressed={pressed}
       aria-disabled={disabled}
+      {...drag}
       onClick={press}
       onKeyDown={(event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return;

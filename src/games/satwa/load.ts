@@ -1,5 +1,6 @@
 import type { Locale } from '../../core/locale';
-import type { Lines } from './content';
+import type { Animal, Lines } from './content';
+import facts from './generated/facts.json';
 import recordings from './generated/recordings.json';
 
 /** Loads the words of one language. The other one is fetched when someone asks for it. */
@@ -15,4 +16,10 @@ export function recordingOf(locale: Locale, line: string): string | undefined {
   return recorded.includes(line)
     ? `${import.meta.env.BASE_URL}voice/${locale}/${line}.mp3`
     : undefined;
+}
+
+export function animalOf(id: string): Animal {
+  const animal = facts.animals.find((one) => one.id === id);
+  if (!animal) throw new Error(`There is no ${id} in the game`);
+  return animal;
 }

@@ -16,7 +16,10 @@ const db = openDatabase(readContent(join(ROOT, 'content')));
 const recordings = Object.fromEntries(
   LOCALES.map((locale) => [locale, listRecordings(join(ROOT, 'public', 'voice', locale))]),
 ) as Record<Locale, string[]>;
-const pictures: Pictures = { animals: listPictures(join(ROOT, 'public', 'art', 'animals')) };
+const pictures: Pictures = {
+  animals: listPictures(join(ROOT, 'public', 'art', 'animals')),
+  foods: listPictures(join(ROOT, 'public', 'art', 'foods')),
+};
 const problems = [
   ...findProblems(db),
   ...findStrayRecordings(db, recordings),

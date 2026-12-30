@@ -3,26 +3,17 @@ import { useMemo } from 'preact/hooks';
 import { spotOf, useDrag } from '../../../core/drag';
 import { Caption, EarButton, HomeButton, RoundButton } from '../../../core/drawing/buttons';
 import { Burst } from '../../../core/drawing/signs';
-import type { Explorer } from '../../../core/explorers';
-import { useReminder, useSaying, useSpeech } from '../../../core/speech';
+import { useSpeech } from '../../../core/speech';
 import { useStage, type Kind } from '../../../core/stage';
 import { colour, outline } from '../../../core/theme';
-import { lineFor } from '../engine/line';
-import type { Question } from '../engine/round';
+import { stateOf } from '../engine/round';
 import facts from '../generated/facts.json';
 import { besideOf, centreOf, mapLayout, nearestPlace } from '../map/geography';
 import { Boat } from './boat';
-import { Island, type IslandState } from './island';
+import { Island } from './island';
 import { Picture } from './picture';
+import { useQuestion, type QuestionProps } from './question';
 import { Sea } from './sea';
-
-interface Props {
-  question: Question;
-  explorer: Explorer;
-  onPick: (place: string) => void;
-  onNext: () => void;
-  onLeave: () => void;
-}
 
 /** The button to go on, measured from the bottom right corner. */
 const NEXT: Record<Kind, { right: number; bottom: number; size: number }> = {
@@ -37,15 +28,13 @@ const BOARD = {
 };
 
 /** Where does this animal live? The child taps an island, or drags the animal to it. */
-export function MapScreen({ question, explorer, onPick, onNext, onLeave }: Props) {
+export function MapScreen({ question, explorer, onPick, onNext, onLeave }: QuestionProps) {
   const stage = useStage();
   const { kind, w, h } = stage;
   const { words } = useSpeech();
   const layout = useMemo(() => mapLayout(stage), [stage]);
   const { animal, choices, solved } = question;
-  const line = lineFor(question);
-  const { caption, repeat } = useSaying(line);
-  useReminder(solved === null ? line : null, repeat);
+  const { caption, repeat } = useQuestion(question);
 
   const pickNear = (x: number, y: number) => {
     const place = solved === null && nearestPlace(layout, kind, choices, [x, y]);
@@ -53,7 +42,7 @@ export function MapScreen({ question, explorer, onPick, onNext, onLeave }: Props
     return Boolean(place);
   };
   const { boat } = layout;
-  const { moved, handlers } = useDrag((way, finger) => {
+  const { look, handlers } = useDrag((way, finger) => {
     const x = boat.x + boat.size / 2 + way.x;
     const y = boat.y + boat.size / 2 + way.y;
     // Children aim with the animal or with their finger, so either may reach the island.
@@ -79,7 +68,7 @@ export function MapScreen({ question, explorer, onPick, onNext, onLeave }: Props
             key={id}
             {...{ id, sign, bubble, kind, layout }}
             label={words(`place.${id}.name`)}
-            state={stateOf(id, question)}
+            state={stateOf(question, id)}
             onPress={() => {
               onPick(id);
             }}
@@ -101,12 +90,7 @@ export function MapScreen({ question, explorer, onPick, onNext, onLeave }: Props
         </>
       )}
       {solved === null ? (
-        <g
-          class={moved ? 'drag drag-held' : 'drag'}
-          style={{ transform: `translate(${px(moved?.x)}, ${px(moved?.y)})` }}
-          data-testid="animal"
-          {...handlers}
-        >
+        <g {...look} data-testid="animal" {...handlers}>
           <g
             transform={`translate(${String(boat.x)} ${String(boat.y)}) scale(${String(boat.size / 100)})`}
           >
@@ -140,14 +124,6 @@ export function MapScreen({ question, explorer, onPick, onNext, onLeave }: Props
       <EarButton onPress={repeat} />
     </>
   );
-}
-
-const px = (value = 0) => `${String(value)}px`;
-
-function stateOf(id: string, { solved, removed, help, right }: Question): IslandState {
-  if (solved !== null) return id === solved ? 'found' : 'quiet';
-  if (removed.includes(id)) return 'gone';
-  return help === 'glow' && right.includes(id) ? 'glowing' : 'open';
 }
 
 /** The animal beside its island, never on it, so the child still sees the place. */

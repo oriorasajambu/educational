@@ -62,6 +62,18 @@ const middle = async (target: ReturnType<Page['locator']>) => {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 };
 
+interface Spot {
+  x: number;
+  y: number;
+}
+async function drag(page: Page, from: Spot, to: Spot) {
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, { steps: 4 });
+  await page.mouse.move(to.x, to.y, { steps: 4 });
+  await page.mouse.up();
+}
+
 test('an animal finds its island by tap', async ({ page, locale }, { project }) => {
   const { words, said, animal, home } = await open(page, locale);
   await page.screenshot({ path: `screens/${project.name}-map-2.png` });
@@ -80,20 +92,41 @@ test('an animal finds its island by drag, and comes back from the open sea', asy
   const { words, said, animal, home } = await open(page, locale);
   const boat = page.getByTestId('animal');
   const from = await middle(boat);
-  const drag = async (to: { x: number; y: number }) => {
-    await page.mouse.move(from.x, from.y);
-    await page.mouse.down();
-    await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, { steps: 4 });
-    await page.mouse.move(to.x, to.y, { steps: 4 });
-    await page.mouse.up();
-  };
 
-  await drag({ x: from.x + 20, y: from.y });
+  await drag(page, from, { x: from.x + 20, y: from.y });
   await expect(said).toHaveText(words(`animal.${animal.id}.ask`));
   await expect.poll(async () => Math.round((await middle(boat)).x)).toBe(Math.round(from.x));
 
-  await drag(await middle(home));
+  await drag(page, from, await middle(home));
   await expect(said).toHaveText(words(`animal.${animal.id}.home`));
+});
+
+test('an animal is fed in its habitat, by tap and by drag', async ({ page, locale }, {
+  project,
+}) => {
+  const { words, said, animal, home } = await open(page, locale);
+  const next = page.getByRole('button', { name: words('label.next') });
+  const card = (food: string) =>
+    page.getByRole('button', { name: words(`food.${food}.name`), exact: true });
+  await home.click();
+  await next.click();
+  await expect(said).toContainText(words(`habitat.${animal.habitat}.here`));
+  await page.screenshot({ path: `screens/${project.name}-food.png` });
+
+  // A card that is let go beside the animal comes back, and isn't a pick.
+  const from = await middle(card(animal.food));
+  await drag(page, from, { x: from.x, y: from.y - 30 });
+  await expect(said).toContainText(words(`habitat.${animal.habitat}.here`));
+
+  const wrong = animal.wrongFoods.map(card);
+  for (const food of wrong) if (await food.isVisible()) await food.click();
+  await expect(said).toHaveText(/Coba makanan lain|Try another food/);
+
+  await drag(page, await middle(card(animal.food)), await middle(page.getByTestId('hungry')));
+  await expect(said).toHaveText(words(`animal.${animal.id}.eats`));
+  await page.screenshot({ path: `screens/${project.name}-fed.png` });
+  await next.click();
+  await expect(page.getByTestId('animal')).toBeVisible();
 });
 
 test('an animal finds its island by keyboard, among eight', async ({ page, locale }, {

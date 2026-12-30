@@ -1,17 +1,20 @@
 import type { Question } from './round';
 
-/** The line that goes with a question as it stands now, by its id in the content. */
-export function lineFor({ animal, phase, help, removed, solved }: Question): string {
+/** The lines that go with a question as it stands now, by their ids in the content. */
+export function linesFor(question: Question): string[] {
+  const { animal, phase, help, removed, solved, habitat } = question;
   const isPlace = phase === 'place';
-  if (solved !== null) return `animal.${animal}.${isPlace ? 'home' : 'eats'}`;
+  if (solved !== null) return [`animal.${animal}.${isPlace ? 'home' : 'eats'}`];
   switch (help) {
     case 'none':
-      return `animal.${animal}.${isPlace ? 'ask' : 'ask-food'}`;
+      return isPlace
+        ? [`animal.${animal}.ask`]
+        : [`habitat.${habitat}.here`, `animal.${animal}.ask-food`];
     case 'retry':
-      return `${phase}.${removed.at(-1) ?? ''}.miss`;
+      return [`${phase}.${removed.at(-1) ?? ''}.miss`];
     case 'clue':
-      return `animal.${animal}.${isPlace ? 'clue' : 'food-clue'}`;
+      return [`animal.${animal}.${isPlace ? 'clue' : 'food-clue'}`];
     case 'glow':
-      return `phrase.glow-${phase}`;
+      return [`phrase.glow-${phase}`];
   }
 }
