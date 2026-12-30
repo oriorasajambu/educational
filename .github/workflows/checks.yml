@@ -45,7 +45,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
+      # The download sometimes hangs, so give up after 3 minutes and try once more.
+      - run: |
+          timeout 180 npx playwright install --with-deps chromium webkit ||
+            npx playwright install --with-deps chromium webkit
+        timeout-minutes: 8
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v6
         if: failure()
