@@ -25,7 +25,7 @@ describe('the voice', () => {
   beforeEach(() => {
     audio = new FakeAudio();
     voice = createVoice(
-      (line) => (line === 'not-recorded' ? undefined : `${line}.mp3`),
+      (line, locale) => (line === 'not-recorded' ? undefined : `${locale ?? ''}${line}.mp3`),
       audio as unknown as HTMLAudioElement,
     );
   });
@@ -63,6 +63,12 @@ describe('the voice', () => {
     expect(audio.pause).not.toHaveBeenCalled();
     stopSecond();
     expect(audio.pause).toHaveBeenCalledOnce();
+  });
+
+  it('can say a name in another language', () => {
+    voice.unlock();
+    voice.say(['tiger'], 'en');
+    expect(spoken()).toEqual(['entiger.mp3']);
   });
 
   it('drops the rest of the old lines when it says something new', async () => {

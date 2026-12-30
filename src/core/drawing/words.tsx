@@ -75,12 +75,24 @@ interface Props {
   fill?: string;
   /** A light edge around the letters, for words on top of a picture. */
   halo?: boolean;
+  /** Thinner letters, for a whole sentence. */
+  light?: boolean;
   lang?: string | undefined;
   children: string;
 }
 
 /** Words in a box, centred from top to bottom. */
-export function Words({ x, y, w, h, align = 'middle', fill = colour.ink, halo, ...props }: Props) {
+export function Words({
+  x,
+  y,
+  w,
+  h,
+  align = 'middle',
+  fill = colour.ink,
+  halo,
+  light,
+  ...props
+}: Props) {
   const { rows, size } = fitWords(props.children, w, h, props.size);
   const left = align === 'middle' ? x + w / 2 : x;
   const top = y + h / 2 - ((rows.length - 1) * size * ROW) / 2 + size * 0.35;
@@ -88,7 +100,7 @@ export function Words({ x, y, w, h, align = 'middle', fill = colour.ink, halo, .
     <text
       lang={props.lang}
       font-size={size}
-      class="font-sans font-bold"
+      class={light ? 'font-sans' : 'font-sans font-bold'}
       text-anchor={align}
       fill={fill}
       {...(halo && {

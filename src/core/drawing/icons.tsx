@@ -29,6 +29,37 @@ export const icons = {
       <path d="M12 68H90L76 88H26Z" fill={colour.bark} {...outline(6)} />
     </>
   ),
+  book: (
+    <>
+      <path
+        d="M50 28C38 18 22 18 12 22V78C22 74 38 74 50 84C62 74 78 74 88 78V22C78 18 62 18 50 28Z"
+        fill={colour.white}
+        {...outline(7)}
+      />
+      <path d="M50 28V82M24 38h12M24 52h12M64 38h12M64 52h12" fill="none" {...outline(5)} />
+    </>
+  ),
+  star: (
+    <path
+      d="M50 14L61 38L87 41L68 59L73 85L50 72L27 85L32 59L13 41L39 38Z"
+      fill={colour.sun}
+      {...outline(6)}
+    />
+  ),
+  care: (
+    <>
+      <path
+        d="M50 58C28 42 32 22 44 22C48 22 50 26 50 28C50 26 52 22 56 22C68 22 72 42 50 58Z"
+        fill={colour.coral}
+        {...outline(5)}
+      />
+      <path
+        d="M14 60C26 58 32 70 44 70H58M14 84H52C66 84 78 74 88 62"
+        fill="none"
+        {...outline(7)}
+      />
+    </>
+  ),
 } satisfies Record<string, JSX.Element>;
 
 export type Icon = keyof typeof icons;

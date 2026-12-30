@@ -11,7 +11,13 @@ function Question({ line, open }: { line: string; open: boolean }) {
   return <p>{caption}</p>;
 }
 const show = (line: string, { open = true, hushed = false } = {}) => (
-  <SpeechProvider lines={{ one: 'One?', two: 'Two?' }} voice={voice} captions hushed={hushed}>
+  <SpeechProvider
+    locale="en"
+    lines={{ one: 'One?', two: 'Two?' }}
+    voice={voice}
+    captions
+    hushed={hushed}
+  >
     <Question line={line} open={open} />
   </SpeechProvider>
 );

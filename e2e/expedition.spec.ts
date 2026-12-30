@@ -126,7 +126,13 @@ test('an animal is fed in its habitat, by tap and by drag', async ({ page, local
   await expect(said).toHaveText(words(`animal.${animal.id}.eats`));
   await page.screenshot({ path: `screens/${project.name}-fed.png` });
   await next.click();
-  await expect(page.getByTestId('animal')).toBeVisible();
+  await expect(said).toContainText(words(`animal.${animal.id}.fun`));
+  await page.screenshot({ path: `screens/${project.name}-page.png` });
+
+  await page.getByRole('button', { name: words('label.home') }).click();
+  await page.getByRole('button', { name: words('label.journal') }).click();
+  await expect(page.getByRole('button', { name: words(`animal.${animal.id}.name`) })).toBeVisible();
+  await page.screenshot({ path: `screens/${project.name}-journal.png` });
 });
 
 test('an animal finds its island by keyboard, among eight', async ({ page, locale }, {

@@ -125,6 +125,57 @@ describe('App', () => {
   });
 });
 
+/** Saves the picks of an animal that was found and fed. */
+const feed = (explorer: Explorer, animal: string) => {
+  for (const phase of ['place', 'food'] as const)
+    storage.addAnswer(explorer, {
+      ...{ id: `${explorer.id}-${animal}-${phase}`, round: animal, animal, phase },
+      ...{ choice: 'x', right: true, attempt: 1, at: 1 },
+    });
+};
+
+describe('the journal', () => {
+  const star: Explorer = { id: 'b', badge: 'star', colour: 'red', locale: 'id' };
+
+  it('has a page for each animal that was fed, and only for the child who fed it', async () => {
+    storage.saveExplorer(star);
+    storage.saveExplorer({ ...wave, locale: 'id' });
+    feed(star, 'harimau');
+    render(<App storage={storage} locale="id" />);
+    await press('Bintang, merah');
+    await press('Buku penjelajah');
+    expect(await button('Harimau Sumatra')).toBeDefined();
+    expect(screen.getAllByRole('img', { name: 'Belum ditemukan' })).toHaveLength(
+      facts.animals.length - 1,
+    );
+
+    await press('Ke kemah');
+    await press('Ganti penjelajah');
+    await press('Ombak, biru');
+    await press('Buku penjelajah');
+    expect(screen.queryByRole('button', { name: 'Harimau Sumatra' })).toBeNull();
+    expect(screen.getAllByRole('img', { name: 'Belum ditemukan' })).toHaveLength(
+      facts.animals.length,
+    );
+  });
+
+  it('shows the name in both languages, each with its own button, and closes again', async () => {
+    storage.saveExplorer(star);
+    feed(star, 'harimau');
+    render(<App storage={storage} locale="id" />);
+    await press('Bintang, merah');
+    await press('Buku penjelajah');
+    await press('Harimau Sumatra');
+    expect(await button('Dengar: Harimau Sumatra')).toBeDefined();
+    expect(await button('Dengar: Sumatran tiger')).toBeDefined();
+    expect(document.querySelector('text[lang="en"]')?.textContent).toBe('Sumatran tiger');
+    expect(said()).toContain('Belang setiap harimau berbeda.');
+
+    await press('Buku penjelajah');
+    expect(said()).toBe('Buku penjelajahmu.');
+  });
+});
+
 describe('an expedition', () => {
   const start = async (explorer: Explorer) => {
     storage.saveExplorer(explorer);
@@ -167,8 +218,11 @@ describe('an expedition', () => {
       await press(foodName(food));
       expect(said()).toBe(lines[`animal.${id}.eats`]);
       await press('Lanjut');
+
+      expect(said()).toBe([lines[`animal.${id}.fun`], lines[`animal.${id}.rarity`]].join(' '));
+      await press('Lanjut');
     }
-    expect(await button('Mulai ekspedisi')).toBeDefined();
+    expect(said()).toBe(lines['phrase.end']);
     expect(asked.sort()).toEqual(facts.animals.map(({ id }) => id));
 
     await storage.written();
@@ -176,6 +230,26 @@ describe('an expedition', () => {
     expect(saved).toHaveLength(4 * facts.animals.length);
     expect(new Set(saved.map(({ round }) => round)).size).toBe(facts.animals.length);
     expect(saved.map(({ right, attempt }) => right === (attempt === 2))).not.toContain(false);
+  });
+
+  it('ends with the journal or another expedition', async () => {
+    const explorer: Explorer = { ...wave, locale: 'id' };
+    feed(explorer, 'harimau');
+    await start(explorer);
+    for (let screens = 0; said() !== lines['phrase.end']; screens++) {
+      if (screens > 3 * facts.animals.length) throw new Error('It never ends');
+      const right = facts.animals.flatMap(({ id, places, food }) =>
+        said() === lines[`animal.${id}.ask`]
+          ? places.map(nameOf)
+          : said()?.endsWith(lines[`animal.${id}.ask-food`] ?? '?')
+            ? [foodName(food)]
+            : [],
+      );
+      if (right[0]) await press(right[0]);
+      await press('Lanjut');
+    }
+    await press('Mulai ekspedisi');
+    expect(askedAnimal()).toBeDefined();
   });
 
   it('can be left at any moment', async () => {

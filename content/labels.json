@@ -90,5 +90,17 @@
   "start": {
     "id": "Mulai ekspedisi",
     "en": "Start the expedition"
+  },
+  "journal": {
+    "id": "Buku penjelajah",
+    "en": "Explorer’s journal"
+  },
+  "listen": {
+    "id": "Dengar",
+    "en": "Listen"
+  },
+  "not-found": {
+    "id": "Belum ditemukan",
+    "en": "Not found yet"
   }
 }

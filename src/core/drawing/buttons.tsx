@@ -187,11 +187,16 @@ export function Caption({ box, children }: CaptionProps) {
           </Words>
         </g>
       )}
-      <foreignObject width={1} height={1}>
-        <p class="sr-only" aria-live="polite">
-          {children}
-        </p>
-      </foreignObject>
+      <LiveWords>{children}</LiveWords>
     </>
   );
 }
+
+/** What the voice says, for a screen reader. Every screen that speaks has one. */
+export const LiveWords = ({ children }: { children: string }) => (
+  <foreignObject width={1} height={1}>
+    <p class="sr-only" aria-live="polite">
+      {children}
+    </p>
+  </foreignObject>
+);

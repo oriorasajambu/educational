@@ -1,8 +1,10 @@
 import { createContext, type ComponentChildren } from 'preact';
 import { useCallback, useContext, useEffect, useMemo, useRef } from 'preact/hooks';
+import type { Locale } from './locale';
 import type { Voice } from './voice';
 
 interface Speech {
+  locale: Locale;
   /** The words of a line, or of a label on a button. */
   words: (line: string) => string;
   voice: Voice;
@@ -14,6 +16,7 @@ interface Speech {
 const SpeechContext = createContext<Speech | null>(null);
 
 interface Props {
+  locale: Locale;
   lines: Readonly<Record<string, string>>;
   voice: Voice;
   captions: boolean;
@@ -21,9 +24,17 @@ interface Props {
   children: ComponentChildren;
 }
 
-export function SpeechProvider({ lines, voice, captions, hushed = false, children }: Props) {
+export function SpeechProvider({
+  locale,
+  lines,
+  voice,
+  captions,
+  hushed = false,
+  children,
+}: Props) {
   const speech = useMemo<Speech>(
     () => ({
+      locale,
       voice,
       captions,
       hushed,
@@ -33,7 +44,7 @@ export function SpeechProvider({ lines, voice, captions, hushed = false, childre
         return words;
       },
     }),
-    [lines, voice, captions, hushed],
+    [locale, lines, voice, captions, hushed],
   );
   return <SpeechContext.Provider value={speech}>{children}</SpeechContext.Provider>;
 }

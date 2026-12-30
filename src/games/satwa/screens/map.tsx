@@ -28,7 +28,7 @@ const BOARD = {
 };
 
 /** Where does this animal live? The child taps an island, or drags the animal to it. */
-export function MapScreen({ question, explorer, onPick, onNext, onLeave }: QuestionProps) {
+export function MapScreen({ question, explorer, onPick, onNext, onHome }: QuestionProps) {
   const stage = useStage();
   const { kind, w, h } = stage;
   const { words } = useSpeech();
@@ -120,7 +120,7 @@ export function MapScreen({ question, explorer, onPick, onNext, onLeave }: Quest
       )}
 
       <Caption box={kind === 'panel' ? BOARD.words : undefined}>{caption}</Caption>
-      <HomeButton explorer={explorer} onPress={onLeave} />
+      <HomeButton explorer={explorer} onPress={onHome} />
       <EarButton onPress={repeat} />
     </>
   );

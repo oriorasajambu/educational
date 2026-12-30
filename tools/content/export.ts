@@ -1,6 +1,6 @@
 import type { Database } from 'better-sqlite3';
 import type { Facts, Lines, Sources } from '../../src/games/satwa/content.ts';
-import type { Locale } from '../../src/core/locale.ts';
+import { LOCALES, type Locale } from '../../src/core/locale.ts';
 
 /** What the game needs to know, the same in every language. Drafts stay out. */
 export function exportFacts(db: Database): Facts {
@@ -11,6 +11,13 @@ export function exportFacts(db: Database): Facts {
   const foodsOf = ids(
     'SELECT food_id FROM animal_food JOIN food ON food.id = food_id WHERE animal_id = ? AND role = ? ORDER BY sort',
   );
+  const nameIn = db
+    .prepare<[string, Locale], string>('SELECT caption FROM line WHERE id = ? AND locale = ?')
+    .pluck();
+  const namesOf = (animal: string) =>
+    Object.fromEntries(
+      LOCALES.map((locale) => [locale, nameIn.get(`animal.${animal}.name`, locale) ?? '']),
+    ) as Record<Locale, string>;
   const animals = db
     .prepare<[], { id: string; scientificName: string; habitat: string }>(
       `SELECT id, scientific_name AS scientificName, habitat_id AS habitat
@@ -32,6 +39,7 @@ export function exportFacts(db: Database): Facts {
       if (!food) throw new Error(`${animal.id} has no main food`);
       return {
         ...animal,
+        names: namesOf(animal.id),
         places: placesOf.all(animal.id),
         food,
         wrongFoods: foodsOf.all(animal.id, 'never'),
