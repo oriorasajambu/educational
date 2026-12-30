@@ -18,7 +18,5 @@ default when the `github-pages` environment is made. Changing the default later 
 
 ## Before version 0.1
 
-- [ ] Approve the design mockup, then link the approved version from `docs/plans/`
-- [ ] Create the epic and its sub-issues, once the mockup is approved
 - [ ] Choose the picture tool, and check that every model it uses allows a public game
 - [ ] Find the second source for each fact about harimau, bekantan and jalak Bali

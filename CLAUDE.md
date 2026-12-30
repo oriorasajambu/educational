@@ -5,9 +5,10 @@ Indonesian or English. What we build and why is in [docs/plans/v1.md](docs/plans
 
 ## Where things stand
 
-- The foundation is being set up. The game itself doesn't exist yet.
-- **Don't start version 0.1 before the owner has approved the design mockup.** The epic and its
-  sub-issues are created after that approval too.
+- The design mockup was approved on 30 December 2026. It is the reference for every screen; see
+  [the plan](docs/plans/v1.md#design-mockup).
+- Version 0.1 is being built. The work is in
+  [the epic](https://github.com/oriorasajambu/educational/issues/5) and its sub-issues.
 
 ## Commands
 
