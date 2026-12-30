@@ -1,6 +1,6 @@
 import type { Database } from 'better-sqlite3';
 import type { Facts, Lines, Sources } from '../../src/games/satwa/content.ts';
-import type { Locale } from './read.ts';
+import type { Locale } from '../../src/core/locale.ts';
 
 /** What the game needs to know, the same in every language. Drafts stay out. */
 export function exportFacts(db: Database): Facts {

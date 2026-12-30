@@ -7,6 +7,7 @@ import { findProblems } from './checks.ts';
 import { openDatabase } from './database.ts';
 import { exportFacts, exportLines, exportSources } from './export.ts';
 import { readContent, type Content } from './read.ts';
+import { findStrayRecordings } from './recordings.ts';
 
 const REAL = join(import.meta.dirname, '..', '..', 'content');
 
@@ -82,6 +83,13 @@ describe('the checks', () => {
     expect(findProblems(db)).toEqual([
       'bekantan: has 2 main foods instead of 1',
       'bekantan: needs 2 foods it never eats, has 1',
+    ]);
+  });
+
+  it('refuse a sound file whose name fits no line', () => {
+    const recordings = { id: ['animal.harimau.ask'], en: ['animal.tiger.ask'] };
+    expect(findStrayRecordings(openDatabase(readContent(REAL)), recordings)).toEqual([
+      'public/voice/en/animal.tiger.ask.mp3 belongs to no line',
     ]);
   });
 

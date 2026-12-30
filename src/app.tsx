@@ -1,12 +1,64 @@
-/** The page testers see until version 0.1. It holds no part of the game. */
-export function App() {
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { Locale } from './core/locale';
+import { SpeechProvider } from './core/speech';
+import { Stage } from './core/stage';
+import { createVoice } from './core/voice';
+import type { Lines } from './games/satwa/content';
+import { loadLines, recordingOf } from './games/satwa/load';
+import { Camp } from './games/satwa/screens/camp';
+
+interface Props {
+  locale: Locale;
+  sound?: boolean;
+  captions?: boolean;
+}
+
+export function App({ locale, sound = true, captions = true }: Props) {
+  const lines = useLines(locale);
+  const voice = useMemo(() => createVoice((line) => recordingOf(locale, line)), [locale]);
+
+  useEffect(() => {
+    voice.setMuted(!sound);
+  }, [voice, sound]);
+  useEffect(() => {
+    // Browsers only allow sound that begins with a tap or a key.
+    const options = { capture: true };
+    addEventListener('pointerup', voice.unlock, options);
+    addEventListener('keydown', voice.unlock, options);
+    return () => {
+      removeEventListener('pointerup', voice.unlock, options);
+      removeEventListener('keydown', voice.unlock, options);
+      voice.stop();
+    };
+  }, [voice]);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  if (!lines) return null;
   return (
-    <main class="grid min-h-dvh place-content-center gap-4 bg-cyan-900 p-6 text-center text-white">
-      <h1 class="text-4xl font-bold text-balance">Ekspedisi Satwa Nusantara</h1>
-      <p class="text-lg">Permainan ini sedang dibuat.</p>
-      <p class="text-lg" lang="en">
-        This game is being made.
-      </p>
-    </main>
+    <SpeechProvider lines={lines} voice={voice} captions={captions}>
+      <main>
+        <h1 class="sr-only">Ekspedisi Satwa Nusantara</h1>
+        <Stage>
+          <Camp />
+        </Stage>
+      </main>
+    </SpeechProvider>
   );
+}
+
+/** The words of a language, or the previous ones until they have loaded. */
+function useLines(locale: Locale): Lines | null {
+  const [lines, setLines] = useState<Lines | null>(null);
+  useEffect(() => {
+    let wanted = true;
+    void loadLines(locale).then((loaded) => {
+      if (wanted) setLines(loaded);
+    });
+    return () => {
+      wanted = false;
+    };
+  }, [locale]);
+  return lines;
 }

@@ -24,9 +24,22 @@ test('the site opens without errors and asks nothing of other sites', async ({ p
 
 test('the page passes the automatic accessibility scan', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('button').first()).toBeVisible();
 
   const { violations } = await new AxeBuilder({ page }).analyze();
 
   expect(violations).toEqual([]);
+});
+
+test('the first screen speaks the language of the browser', async ({ page, locale }, {
+  project,
+}) => {
+  await page.goto('./');
+
+  const ear = locale === 'id-ID' ? 'Ulangi' : 'Say it again';
+  await page.getByRole('button', { name: ear }).click();
+  await page.waitForFunction("document.fonts.status === 'loaded'");
+
+  await expect(page.locator('html')).toHaveAttribute('lang', locale === 'id-ID' ? 'id' : 'en');
+  await page.screenshot({ path: `screens/${project.name}-camp.png` });
 });

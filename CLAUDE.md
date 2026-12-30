@@ -27,7 +27,7 @@ One test file: `npx vitest run src/app.test.tsx`.
 | Folder             | What it holds                                                       | Exists |
 | ------------------ | ------------------------------------------------------------------- | ------ |
 | `src/`             | The app. Unit tests sit beside the file they test                   | Yes    |
-| `src/core/`        | Shared parts: language, sound, profiles, saving, grown-ups, offline | 0.1    |
+| `src/core/`        | Shared parts: language, sound, profiles, saving, grown-ups, offline | Yes    |
 | `src/games/satwa/` | This game: rules, screens, settings                                 | Yes    |
 | `content/`         | Animal facts and every spoken line, as text files                   | Yes    |
 | `public/art/`      | Pictures                                                            | 0.1    |
@@ -76,6 +76,15 @@ One test file: `npx vitest run src/app.test.tsx`.
 - A pull request updates every document it makes untrue.
 - An item leaves `TODO.md` when it becomes an issue, so nothing is tracked twice.
 - Something new that isn't in the plan goes to the owner first, not into the code.
+
+## Rules for code
+
+- Every screen is one SVG on the `Stage`. It is drawn in units, so it looks the same on every screen
+  of its kind: phone, tablet or panel.
+- Spoken lines and labels live in `content/`, never in the code. `useSaying` says a line and gives
+  its caption, and `Press` makes a drawing work as a button for touch, mouse and keyboard.
+- Colours come from `src/core/theme.ts`. Only the pictures of animals and places add their own.
+- Every pull request's **Browser** check attaches `screens`: pictures from real browsers.
 
 ## Rules for content
 

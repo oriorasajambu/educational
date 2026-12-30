@@ -3,6 +3,7 @@ dist/
 src/games/satwa/generated/
 coverage/
 test-results/
+/screens/
 playwright-report/
 *.tsbuildinfo
 *.local
