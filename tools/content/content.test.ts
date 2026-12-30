@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { findProblems } from './checks.ts';
 import { openDatabase } from './database.ts';
-import { exportFacts, exportLines, exportSources } from './export.ts';
+import { exportFacts, exportLines, exportAbout } from './export.ts';
 import { readContent, type Content } from './read.ts';
 import { findMissingPictures } from './pictures.ts';
 import { findStrayRecordings } from './recordings.ts';
@@ -180,8 +180,16 @@ describe('what the site gets', () => {
   });
 
   it('lists each source once for an animal', () => {
-    const urls = exportSources(db).map(({ animal: id, url }) => `${id} ${url}`);
-    expect(new Set(urls).size).toBe(urls.length);
-    expect(urls.length).toBeGreaterThan(0);
+    for (const { sources } of Object.values(exportAbout(db))) {
+      const urls = sources.map(({ url }) => url);
+      expect(new Set(urls).size).toBe(urls.length);
+      expect(urls.length).toBeGreaterThan(1);
+    }
+  });
+
+  it('keeps a note for grown-ups apart from what a child hears', () => {
+    expect(exportAbout(db).bekantan?.note?.en).toContain('Borneo');
+    expect(exportAbout(db).harimau?.note).toBeUndefined();
+    expect(exportLines(db, 'id')).not.toHaveProperty(['animal.bekantan.note']);
   });
 });

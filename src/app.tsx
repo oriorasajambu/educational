@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Explorer } from './core/explorers';
+import { FirstStart } from './core/grown-ups/first-start';
+import { Gate } from './core/grown-ups/gate';
 import type { Locale } from './core/locale';
+import { hasAgreed, NOT_AGREED, PRIVACY_VERSION, type Settings } from './core/settings';
 import { SpeechProvider } from './core/speech';
 import { Stage, useUpright } from './core/stage';
 import type { Storage } from './core/storage';
@@ -9,26 +12,134 @@ import { createVoice } from './core/voice';
 import type { Lines } from './games/satwa/content';
 import type { Answer } from './games/satwa/engine/history';
 import { Game } from './games/satwa/game';
-import { loadLines, recordingOf } from './games/satwa/load';
+import facts from './games/satwa/generated/facts.json';
+import { loadLines, pictureOf, recordingOf } from './games/satwa/load';
+import { GrownUpsPage } from './games/satwa/screens/grown-ups';
+
+const TITLE = 'Ekspedisi Satwa Nusantara';
 
 interface Props {
   storage: Storage<Answer>;
-  /** The language of the device. An explorer who plays brings their own. */
+  /** The language of the browser, until a grown-up has picked one. */
   locale: Locale;
-  sound?: boolean;
-  captions?: boolean;
 }
 
-export function App({ storage, locale: ofDevice, sound = true, captions = true }: Props) {
+export function App({ storage, locale: guessed }: Props) {
+  const [settings, setSettings] = useState<Settings>(
+    () =>
+      storage.settings() ?? { locale: guessed, sound: true, captions: true, agreed: NOT_AGREED },
+  );
   const [explorer, setExplorer] = useState<Explorer | null>(null);
-  const locale = explorer?.locale ?? ofDevice;
-  const lines = useLines(locale);
+  const [grownUps, setGrownUps] = useState<'away' | 'asked' | 'here'>('away');
   const upright = useUpright();
+
+  const { sound, captions } = settings;
+  const locale = explorer?.locale ?? settings.locale;
+  const lines = useLines(locale);
+  const voice = useVoice(locale, sound);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+  if (!lines) return null;
+
+  const change = (changed: Settings) => {
+    setSettings(changed);
+    storage.saveSettings(changed);
+    // The language goes with the child who plays, and with whoever comes new.
+    if (explorer && changed.locale !== settings.locale) {
+      const moved = { ...explorer, locale: changed.locale };
+      setExplorer(moved);
+      storage.saveExplorer(moved);
+    }
+  };
+  const leaveGrownUps = () => {
+    setGrownUps('away');
+  };
+
+  const agreed = hasAgreed(settings);
+  let screen;
+  if (!agreed)
+    screen = (
+      <FirstStart
+        title={TITLE}
+        picture={facts.animals.map(({ id }) => (
+          <img key={id} src={pictureOf('animals', id)} alt="" class="w-1/4 landscape:w-1/3" />
+        ))}
+        locale={locale}
+        onLocale={(chosen) => {
+          setSettings({ ...settings, locale: chosen });
+        }}
+        onAgree={() => {
+          change({ ...settings, agreed: { version: PRIVACY_VERSION, at: Date.now() } });
+        }}
+      />
+    );
+  else if (explorer && grownUps === 'asked')
+    screen = (
+      <Gate
+        onBack={leaveGrownUps}
+        onOpen={() => {
+          setGrownUps('here');
+        }}
+      />
+    );
+  else if (explorer && grownUps === 'here')
+    screen = (
+      <GrownUpsPage
+        {...{ storage, settings, explorer }}
+        onSettings={change}
+        onBack={leaveGrownUps}
+        onDeleteExplorer={() => {
+          storage.removeExplorer(explorer);
+          setExplorer(null);
+          leaveGrownUps();
+        }}
+        onDeleteAll={() => {
+          storage.removeAll();
+          setSettings({ ...settings, agreed: NOT_AGREED });
+          setExplorer(null);
+          leaveGrownUps();
+        }}
+      />
+    );
+  else
+    screen = (
+      <Stage hidden={upright}>
+        <Game
+          storage={storage}
+          locale={settings.locale}
+          explorer={explorer}
+          onPlay={setExplorer}
+          onGrownUps={() => {
+            setGrownUps('asked');
+          }}
+        />
+      </Stage>
+    );
+
+  // Only the game needs a screen held sideways. It waits behind the request to turn it.
+  const mustTurn = upright && agreed && grownUps === 'away';
+  const speech = { locale, lines, voice, captions };
+  return (
+    <main>
+      <h1 class="sr-only">{TITLE}</h1>
+      <SpeechProvider {...speech} hushed={mustTurn}>
+        {screen}
+      </SpeechProvider>
+      {mustTurn && (
+        <SpeechProvider {...speech}>
+          <TurnTheScreen />
+        </SpeechProvider>
+      )}
+    </main>
+  );
+}
+
+function useVoice(locale: Locale, sound: boolean) {
   const voice = useMemo(
     () => createVoice((line, spoken = locale) => recordingOf(spoken, line)),
     [locale],
   );
-
   useEffect(() => {
     voice.setMuted(!sound);
   }, [voice, sound]);
@@ -43,28 +154,7 @@ export function App({ storage, locale: ofDevice, sound = true, captions = true }
       voice.stop();
     };
   }, [voice]);
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
-
-  if (!lines) return null;
-  const speech = { locale, lines, voice, captions };
-  return (
-    <main>
-      <h1 class="sr-only">Ekspedisi Satwa Nusantara</h1>
-      {/* A game that is going on waits behind the request to turn the screen. */}
-      <SpeechProvider {...speech} hushed={upright}>
-        <Stage hidden={upright}>
-          <Game storage={storage} locale={ofDevice} explorer={explorer} onPlay={setExplorer} />
-        </Stage>
-      </SpeechProvider>
-      {upright && (
-        <SpeechProvider {...speech}>
-          <TurnTheScreen />
-        </SpeechProvider>
-      )}
-    </main>
-  );
+  return voice;
 }
 
 /** The words of a language, or the previous ones until they have loaded. */

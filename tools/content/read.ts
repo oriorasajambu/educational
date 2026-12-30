@@ -21,6 +21,8 @@ const animalFile = z.strictObject({
   places: z.array(text),
   foods: z.record(text, z.enum(['main', 'also', 'never'])),
   questionName: translated,
+  /** Something a grown-up may wonder about. It is shown on their page and never spoken. */
+  note: translated.optional(),
   lines: z.strictObject({
     name: translated,
     ask: translated,
@@ -52,6 +54,8 @@ export interface Content {
   phrases: z.output<typeof phrasesFile>;
   /** Words for screen readers, on buttons that show only a picture. They are never spoken. */
   labels: z.output<typeof phrasesFile>;
+  /** The text of the pages for grown-ups. It is never spoken either. */
+  grownUps: z.output<typeof phrasesFile>;
   animals: Record<string, z.output<typeof animalFile>>;
 }
 
@@ -71,6 +75,7 @@ export function readContent(folder: string): Content {
     habitats: read('habitats.json', habitatsFile),
     phrases: read('phrases.json', phrasesFile),
     labels: read('labels.json', phrasesFile),
+    grownUps: read('grown-ups.json', phrasesFile),
     animals: Object.fromEntries(
       animalFiles
         .sort()

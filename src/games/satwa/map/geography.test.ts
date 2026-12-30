@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { stageFor, type Stage } from '../../../core/stage';
 import facts from '../generated/facts.json';

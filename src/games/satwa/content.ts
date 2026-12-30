@@ -32,4 +32,11 @@ export interface Facts {
 /** Every sentence of the game in one language, like `animal.harimau.ask`. */
 export type Lines = Record<string, string>;
 
-export type Sources = { animal: string; title: string; publisher: string; url: string }[];
+/** What only the grown-ups page shows, by animal. */
+export type About = Record<
+  string,
+  {
+    note?: Record<Locale, string>;
+    sources: { title: string; publisher: string; url: string }[];
+  }
+>;

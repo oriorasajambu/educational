@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import { findProblems } from './checks.ts';
 import { openDatabase } from './database.ts';
-import { exportFacts, exportLines, exportSources } from './export.ts';
+import { exportAbout, exportFacts, exportLines } from './export.ts';
 import { findMissingPictures, type Pictures } from './pictures.ts';
 import { findStrayRecordings } from './recordings.ts';
 import { LOCALES, type Locale } from '../../src/core/locale.ts';
@@ -37,7 +37,7 @@ if (problems.length > 0) {
   };
   const facts = exportFacts(db);
   write('facts', facts);
-  write('sources', exportSources(db));
+  write('about', exportAbout(db));
   write('recordings', recordings);
   write('pictures', pictures);
   for (const locale of LOCALES) write(`lines.${locale}`, exportLines(db, locale));

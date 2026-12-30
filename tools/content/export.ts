@@ -1,5 +1,5 @@
 import type { Database } from 'better-sqlite3';
-import type { Facts, Lines, Sources } from '../../src/games/satwa/content.ts';
+import type { About, Facts, Lines } from '../../src/games/satwa/content.ts';
 import { LOCALES, type Locale } from '../../src/core/locale.ts';
 
 /** What the game needs to know, the same in every language. Drafts stay out. */
@@ -51,19 +51,35 @@ export function exportFacts(db: Database): Facts {
 export function exportLines(db: Database, locale: Locale): Lines {
   const rows = db
     .prepare<[Locale], [string, string]>(
-      'SELECT id, caption FROM line WHERE locale = ? ORDER BY id',
+      `SELECT id, caption FROM line WHERE locale = ? AND id NOT LIKE 'animal.%.note' ORDER BY id`,
     )
     .raw()
     .all(locale);
   return Object.fromEntries(rows);
 }
 
-export function exportSources(db: Database): Sources {
-  return db
-    .prepare<[], Sources[number]>(
+export function exportAbout(db: Database): About {
+  const about: About = {};
+  const sources = db
+    .prepare<[], About[string]['sources'][number] & { animal: string }>(
       `SELECT DISTINCT animal_id AS animal, title, publisher, url
        FROM fact_source JOIN source ON url = source_url JOIN animal ON animal.id = animal_id
        WHERE status <> 'draft' ORDER BY animal, publisher`,
     )
     .all();
+  for (const { animal, ...source } of sources)
+    (about[animal] ??= { sources: [] }).sources.push(source);
+
+  const notes = db
+    .prepare<[], { animal: string; locale: Locale; caption: string }>(
+      `SELECT animal.id AS animal, locale, caption
+       FROM animal JOIN line ON line.id = 'animal.' || animal.id || '.note'
+       WHERE status <> 'draft'`,
+    )
+    .all();
+  for (const { animal, locale, caption } of notes) {
+    const one = about[animal];
+    if (one) one.note = { ...(one.note ?? { id: '', en: '' }), [locale]: caption };
+  }
+  return about;
 }

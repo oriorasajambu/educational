@@ -1,17 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import facts from '../src/games/satwa/generated/facts.json' with { type: 'json' };
-import en from '../src/games/satwa/generated/lines.en.json' with { type: 'json' };
-import id from '../src/games/satwa/generated/lines.id.json' with { type: 'json' };
+import { enter, press } from './helpers.ts';
 
 /** Opens the first question as a guest, or as an explorer who is far enough for 8 islands. */
 async function open(page: Page, locale: string | undefined, { far = false } = {}) {
-  const lines: Record<string, string> = locale === 'id-ID' ? id : en;
-  const words = (line: string) => lines[line] ?? '';
-  await page.goto('./');
-  await page.getByRole('button', { name: words('label.guest') }).waitFor();
+  const words = await enter(page, locale);
   if (far) await seed(page, locale === 'id-ID' ? 'id' : 'en');
-  await page.getByRole('button', { name: words(far ? 'label.badge-star' : 'label.guest') }).click();
-  await page.getByRole('button', { name: words('label.start') }).click();
+  await press(page, words(far ? 'label.badge-star' : 'label.guest'));
+  await press(page, words('label.start'));
 
   const said = page.locator('[aria-live]');
   await expect(page.getByRole('button', { name: words('label.home') })).toBeVisible();

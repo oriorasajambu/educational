@@ -16,6 +16,8 @@
   --color-berry: #a83263;
   --color-bark: #8a5a3c;
   --color-white: #ffffff;
+  --color-danger: #a3341c;
+  --color-muted: #5d6f77;
 
   --font-sans: 'Andika', sans-serif;
   --font-title: 'Baloo 2', sans-serif;
@@ -29,6 +31,17 @@
 }
 
 @layer components {
+  /* The pages for grown-ups grow with the screen: 16 px on a phone, about 26 px on a panel. */
+  .grown-ups {
+    --spacing: 0.25em;
+    font-size: clamp(1rem, 2.4vmin, 1.625rem);
+    line-height: 1.45;
+  }
+  .grown-ups :focus-visible {
+    outline: 4px solid var(--color-coral);
+    outline-offset: 2px;
+  }
+
   /* Anything drawn that can be pressed. */
   .press {
     cursor: pointer;

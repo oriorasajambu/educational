@@ -1,0 +1,170 @@
+{
+  "title": {
+    "id": "Untuk orang dewasa",
+    "en": "For grown-ups"
+  },
+  "lead": {
+    "id": "Permainan ini untuk anak usia 5 sampai 8 tahun. Mohon baca ini sebelum anak mulai bermain.",
+    "en": "This game is for children aged 5 to 8. Please read this before a child starts to play."
+  },
+  "privacy": {
+    "id": "Privasi",
+    "en": "Privacy"
+  },
+  "privacy-device": {
+    "id": "Kemajuan bermain disimpan di perangkat ini saja. Kami tidak meminta nama, umur, atau foto.",
+    "en": "Progress stays on this device only. We don’t ask for a name, age or photo."
+  },
+  "privacy-ads": {
+    "id": "Tidak ada iklan, tidak ada yang dijual, dan tidak ada pelacakan.",
+    "en": "There are no ads, nothing to buy and no tracking."
+  },
+  "privacy-steps": {
+    "id": "Permainan memakai jawaban anak untuk memilih satwa berikutnya, hanya di perangkat ini.",
+    "en": "The game uses the child’s answers to choose the next animal, on this device only."
+  },
+  "privacy-host": {
+    "id": "Situs ini ada di GitHub, yang mencatat alamat internet pengunjung demi keamanan.",
+    "en": "GitHub hosts this site and logs its visitors’ internet addresses for security."
+  },
+  "agree": {
+    "id": "Saya orang dewasa dan saya setuju",
+    "en": "I’m a grown-up and I agree"
+  },
+  "language": {
+    "id": "Bahasa",
+    "en": "Language"
+  },
+  "sum": {
+    "id": "Berapa",
+    "en": "What is"
+  },
+  "wrong": {
+    "id": "Belum tepat. Coba lagi.",
+    "en": "Not quite. Try again."
+  },
+  "erase": {
+    "id": "Hapus",
+    "en": "Erase"
+  },
+  "enter": {
+    "id": "Buka",
+    "en": "Open"
+  },
+  "page": {
+    "id": "Halaman orang dewasa",
+    "en": "Grown-ups page"
+  },
+  "not-saving": {
+    "id": "Kemajuan tidak tersimpan. Penyimpanan peramban ini penuh atau diblokir, misalnya di jendela pribadi. Anak tetap dapat bermain.",
+    "en": "Progress isn’t being saved. This browser’s storage is full or blocked, for example in a private window. The child can still play."
+  },
+  "guest": {
+    "id": "Tamu sedang bermain, jadi kemajuannya tidak disimpan.",
+    "en": "A guest is playing, so this progress isn’t saved."
+  },
+  "learned": {
+    "id": "Yang sudah dipelajari",
+    "en": "Learned so far"
+  },
+  "animals-found": {
+    "id": "Satwa ditemukan",
+    "en": "Animals found"
+  },
+  "places-right": {
+    "id": "Pulau benar pada percobaan pertama",
+    "en": "Islands right on the first try"
+  },
+  "foods-right": {
+    "id": "Makanan benar pada percobaan pertama",
+    "en": "Foods right on the first try"
+  },
+  "habitats-heard": {
+    "id": "Habitat didengar",
+    "en": "Habitats heard"
+  },
+  "animals": {
+    "id": "Satwa",
+    "en": "Animals"
+  },
+  "first-try": {
+    "id": "Benar pada percobaan pertama",
+    "en": "Right on the first try"
+  },
+  "later": {
+    "id": "Benar setelah mencoba lagi",
+    "en": "Right after another try"
+  },
+  "not-yet": {
+    "id": "Belum ditemukan",
+    "en": "Not found yet"
+  },
+  "settings": {
+    "id": "Pengaturan",
+    "en": "Settings"
+  },
+  "sound": {
+    "id": "Suara",
+    "en": "Sound"
+  },
+  "captions": {
+    "id": "Teks di layar",
+    "en": "Words on screen"
+  },
+  "keep": {
+    "id": "Simpan kemajuan",
+    "en": "Keep the progress"
+  },
+  "keep-text": {
+    "id": "Safari dapat menghapus data setelah tujuh hari tanpa kunjungan. Menaruh permainan di layar utama membantu mencegahnya.",
+    "en": "Safari can delete data after seven days without a visit. Putting the game on the home screen helps to prevent that."
+  },
+  "delete-one": {
+    "id": "Hapus penjelajah ini",
+    "en": "Delete this explorer"
+  },
+  "delete-one-sure": {
+    "id": "Hapus penjelajah ini dan seluruh bukunya? Ini tidak bisa dibatalkan.",
+    "en": "Delete this explorer and the whole journal? This can’t be undone."
+  },
+  "delete-all": {
+    "id": "Hapus semua data",
+    "en": "Delete everything"
+  },
+  "delete-all-sure": {
+    "id": "Hapus semua penjelajah, buku, dan pengaturan di perangkat ini? Ini tidak bisa dibatalkan.",
+    "en": "Delete every explorer, journal and setting on this device? This can’t be undone."
+  },
+  "delete-yes": {
+    "id": "Ya, hapus",
+    "en": "Yes, delete"
+  },
+  "delete-no": {
+    "id": "Batal",
+    "en": "Cancel"
+  },
+  "about": {
+    "id": "Tentang permainan",
+    "en": "About the game"
+  },
+  "facts": {
+    "id": "Sumber fakta satwa",
+    "en": "Sources of the animal facts"
+  },
+  "makers": {
+    "id": "Pembuat dan lisensi",
+    "en": "Makers and licence"
+  },
+  "makers-code": {
+    "id": "Kode permainan ini terbuka, dengan lisensi MIT. Gambar, suara, dan teksnya dilindungi hak cipta.",
+    "en": "The code of this game is open, under the MIT licence. The pictures, voices and text are all rights reserved."
+  },
+  "makers-map": {
+    "id": "Peta dibuat dari data Natural Earth. Huruf yang dipakai adalah Andika dan Baloo 2, dengan lisensi SIL Open Font.",
+    "en": "The map is drawn from Natural Earth data. The letters are Andika and Baloo 2, under the SIL Open Font License."
+  },
+  "makers-link": {
+    "id": "Lihat kode dan kirim masukan",
+    "en": "See the code and send feedback"
+  }
+}

@@ -82,7 +82,9 @@ One test file: `npx vitest run src/app.test.tsx`.
 
 - Every screen is one SVG on the `Stage`. It is drawn in units, so it looks the same on every screen
   of its kind: phone, tablet or panel.
-- Spoken lines and labels live in `content/`, never in the code. `useSaying` says a line and gives
+- The pages for grown-ups are the exception: ordinary text in HTML, sideways and upright. Links to
+  other sites live only there. When the privacy text changes, raise `PRIVACY_VERSION`.
+- Every line, label and text lives in `content/`, never in the code. `useSaying` says a line and gives
   its caption, and `Press` makes a drawing work as a button for touch, mouse and keyboard.
 - Something that moves by itself or by a finger gets a class in `src/styles.css`, which also stops it
   for people who ask for less movement.
