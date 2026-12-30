@@ -13,11 +13,14 @@ export const loadLines = async (locale: Locale): Promise<Lines> => (await files[
 
 /** The sound file of a line, if it has been recorded. */
 export function recordingOf(locale: Locale, line: string): string | undefined {
-  const recorded: readonly string[] = recordings[locale];
-  return recorded.includes(line)
-    ? `${import.meta.env.BASE_URL}voice/${locale}/${line}.mp3`
-    : undefined;
+  const recorded: Record<string, string> = recordings[locale];
+  const fingerprint = recorded[line];
+  return fingerprint === undefined
+    ? undefined
+    : `${import.meta.env.BASE_URL}voice/${locale}/${line}.mp3?v=${fingerprint}`;
 }
+export const recordingsIn = (locale: Locale): string[] =>
+  Object.keys(recordings[locale]).flatMap((line) => recordingOf(locale, line) ?? []);
 
 export function animalOf(id: string): Animal {
   const animal = facts.animals.find((one) => one.id === id);

@@ -1,6 +1,7 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Explorer } from '../../core/explorers';
 import type { Locale } from '../../core/locale';
+import { takeNewVersion } from '../../core/offline/client';
 import type { Storage } from '../../core/storage';
 import { foundAnimals, resultsOf, type Answer } from './engine/history';
 import { Expedition } from './expedition';
@@ -27,6 +28,10 @@ export function Game({ explorer, ...props }: Props) {
 }
 
 function WhoPlays({ storage, locale, onPlay }: Omit<Props, 'explorer' | 'onGrownUps'>) {
+  // Nobody plays yet, so this is the moment for a new version.
+  useEffect(() => {
+    void takeNewVersion();
+  }, []);
   const [isNew, setIsNew] = useState(false);
   if (!isNew)
     return (
