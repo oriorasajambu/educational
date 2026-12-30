@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { stageFor, type Stage } from '../../../core/stage';
 import facts from '../generated/facts.json';
-import { centreOf, coastOf, mapLayout, nearestPlace, outlineOf } from './geography';
+import { centreOf, coastAbroadOf, coastOf, mapLayout, nearestPlace, outlineOf } from './geography';
 
 const PLACES = facts.places.map(({ id }) => id);
 const STAGES: [string, Stage][] = [
@@ -37,6 +37,25 @@ describe.each(STAGES)('the map on %s', (_, stage) => {
     expect(nearestPlace(layout, kind, ['bali', 'papua'], centreOf(layout, kind, 'jawa'))).toBe(
       'bali',
     );
+  });
+
+  it('keeps the parts abroad inside their own island', () => {
+    const box = (path: string) => {
+      const numbers = [...path.matchAll(/-?[\d.]+/g)].map(Number);
+      const xs = numbers.filter((_, i) => i % 2 === 0);
+      const ys = numbers.filter((_, i) => i % 2 === 1);
+      return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] as const;
+    };
+    for (const place of ['kalimantan', 'papua']) {
+      const [left, right, top, bottom] = box(coastOf(layout, place));
+      const [l, r, t, b] = box(coastAbroadOf(layout, place));
+      const room = layout.scale;
+      expect(l, place).toBeGreaterThan(left - room);
+      expect(r, place).toBeLessThan(right + room);
+      expect(t, place).toBeGreaterThan(top - room);
+      expect(b, place).toBeLessThan(bottom + room);
+    }
+    for (const place of ['sumatra', 'sulawesi']) expect(coastAbroadOf(layout, place)).toBe('');
   });
 
   it('finds nothing where the boat waits', () => {
