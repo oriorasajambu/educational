@@ -28,7 +28,7 @@ One test file: `npx vitest run src/app.test.tsx`.
 | ------------------ | ------------------------------------------------------------------- | ------ |
 | `src/`             | The app. Unit tests sit beside the file they test                   | Yes    |
 | `src/core/`        | Shared parts: language, sound, profiles, saving, grown-ups, offline | 0.1    |
-| `src/games/satwa/` | This game: rules, screens, settings                                 | 0.1    |
+| `src/games/satwa/` | This game: rules, screens, settings                                 | Yes    |
 | `content/`         | Animal facts and every spoken line, as text files                   | Yes    |
 | `public/art/`      | Pictures                                                            | 0.1    |
 | `public/voice/`    | Sound files, one folder per language                                | 0.1    |
