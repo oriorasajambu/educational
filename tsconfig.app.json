@@ -7,5 +7,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/core/offline/worker.ts"]
 }

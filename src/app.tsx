@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Explorer } from './core/explorers';
 import { FirstStart } from './core/grown-ups/first-start';
 import { Gate } from './core/grown-ups/gate';
-import type { Locale } from './core/locale';
+import { LOCALES, type Locale } from './core/locale';
+import { saveVoice } from './core/offline/client';
 import { hasAgreed, NOT_AGREED, PRIVACY_VERSION, type Settings } from './core/settings';
 import { SpeechProvider } from './core/speech';
 import { Stage, useUpright } from './core/stage';
@@ -13,7 +14,7 @@ import type { Lines } from './games/satwa/content';
 import type { Answer } from './games/satwa/engine/history';
 import { Game } from './games/satwa/game';
 import facts from './games/satwa/generated/facts.json';
-import { loadLines, pictureOf, recordingOf } from './games/satwa/load';
+import { loadLines, pictureOf, recordingOf, recordingsIn } from './games/satwa/load';
 import { GrownUpsPage } from './games/satwa/screens/grown-ups';
 
 const TITLE = 'Ekspedisi Satwa Nusantara';
@@ -40,6 +41,10 @@ export function App({ storage, locale: guessed }: Props) {
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+  const agreed = hasAgreed(settings);
+  useEffect(() => {
+    if (agreed) void saveVoice(recordingsIn(locale), LOCALES.flatMap(recordingsIn));
+  }, [agreed, locale]);
   if (!lines) return null;
 
   const change = (changed: Settings) => {
@@ -56,13 +61,12 @@ export function App({ storage, locale: guessed }: Props) {
     setGrownUps('away');
   };
 
-  const agreed = hasAgreed(settings);
   let screen;
   if (!agreed)
     screen = (
       <FirstStart
         title={TITLE}
-        picture={facts.animals.map(({ id }) => (
+        picture={facts.animals.slice(0, 3).map(({ id }) => (
           <img key={id} src={pictureOf('animals', id)} alt="" class="w-1/4 landscape:w-1/3" />
         ))}
         locale={locale}

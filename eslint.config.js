@@ -26,6 +26,12 @@ export default defineConfig(
     languageOptions: { globals: globals.browser },
   },
   {
+    // Runs in browsers that are too old for the game.
+    files: ['public/**/*.js'],
+    languageOptions: { ecmaVersion: 5, sourceType: 'script', globals: globals.browser },
+    rules: { 'no-var': 'off' },
+  },
+  {
     // Shared parts must work without knowing about any one game.
     files: ['src/core/**/*.{ts,tsx}'],
     rules: {

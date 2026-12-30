@@ -88,7 +88,7 @@ describe('the checks', () => {
   });
 
   it('refuse a sound file whose name fits no line', () => {
-    const recordings = { id: ['animal.harimau.ask'], en: ['animal.tiger.ask'] };
+    const recordings = { id: { 'animal.harimau.ask': 'a1' }, en: { 'animal.tiger.ask': 'b2' } };
     expect(findStrayRecordings(openDatabase(readContent(REAL)), recordings)).toEqual([
       'public/voice/en/animal.tiger.ask.mp3 belongs to no line',
     ]);

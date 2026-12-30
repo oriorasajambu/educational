@@ -84,6 +84,8 @@ One test file: `npx vitest run src/app.test.tsx`.
   of its kind: phone, tablet or panel.
 - The pages for grown-ups are the exception: ordinary text in HTML, sideways and upright. Links to
   other sites live only there. When the privacy text changes, raise `PRIVACY_VERSION`.
+- `tools/offline.ts` builds the service worker after the site and gives it the list of finished files.
+  To try playing offline, use `npm run build` and `npm run preview`, not `npm run dev`.
 - Every line, label and text lives in `content/`, never in the code. `useSaying` says a line and gives
   its caption, and `Press` makes a drawing work as a button for touch, mouse and keyboard.
 - Something that moves by itself or by a finger gets a class in `src/styles.css`, which also stops it
