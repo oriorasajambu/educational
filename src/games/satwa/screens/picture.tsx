@@ -1,9 +1,7 @@
-import pictures from '../generated/pictures.json';
-
-type Kind = keyof typeof pictures;
+import { pictureOf } from '../load';
 
 interface Props {
-  kind: Kind;
+  kind: Parameters<typeof pictureOf>[0];
   id: string;
   x: number;
   y: number;
@@ -15,11 +13,10 @@ interface Props {
  * can give the island away. The question says what it shows.
  */
 export function Picture({ kind, id, ...square }: Props) {
-  const files: Record<string, string> = pictures[kind];
   const { x, y, size } = square;
   return (
     <image
-      href={`${import.meta.env.BASE_URL}art/${kind}/${files[id] ?? ''}`}
+      href={pictureOf(kind, id)}
       x={x}
       y={y}
       width={size}

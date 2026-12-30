@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { fitWords, measureWords } from './drawing/words';
 import { guessLocale } from './locale';

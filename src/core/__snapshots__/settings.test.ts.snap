@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`has a new version whenever the privacy text changes 1`] = `
+{
+  "text": [
+    {
+      "en": "Progress stays on this device only. We don’t ask for a name, age or photo.",
+      "id": "Kemajuan bermain disimpan di perangkat ini saja. Kami tidak meminta nama, umur, atau foto.",
+    },
+    {
+      "en": "There are no ads, nothing to buy and no tracking.",
+      "id": "Tidak ada iklan, tidak ada yang dijual, dan tidak ada pelacakan.",
+    },
+    {
+      "en": "The game uses the child’s answers to choose the next animal, on this device only.",
+      "id": "Permainan memakai jawaban anak untuk memilih satwa berikutnya, hanya di perangkat ini.",
+    },
+    {
+      "en": "GitHub hosts this site and logs its visitors’ internet addresses for security.",
+      "id": "Situs ini ada di GitHub, yang mencatat alamat internet pengunjung demi keamanan.",
+    },
+  ],
+  "version": 1,
+}
+`;

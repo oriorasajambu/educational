@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { Animal, Facts } from '../content';
 import realFacts from '../generated/facts.json';

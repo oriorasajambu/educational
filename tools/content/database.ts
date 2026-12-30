@@ -43,6 +43,7 @@ export function openDatabase(content: Content): Database.Database {
   for (const locale of LOCALES) addLocale(locale);
   addLines('phrase', content.phrases);
   addLines('label', content.labels);
+  addLines('grown-ups', content.grownUps);
 
   Object.entries(content.places).forEach(([id, { bubble, name, miss }], sort) => {
     addPlace(id, sort, Number(bubble));
@@ -60,6 +61,7 @@ export function openDatabase(content: Content): Database.Database {
   for (const [id, animal] of Object.entries(content.animals)) {
     addAnimal(id, animal.scientificName, animal.habitat, animal.status);
     addLines(`animal.${id}`, animal.lines);
+    if (animal.note) addLines(`animal.${id}`, { note: animal.note });
     for (const locale of LOCALES) addQuestionName(id, locale, animal.questionName[locale]);
     for (const place of animal.places) addAnimalPlace(id, place);
     for (const [food, role] of Object.entries(animal.foods)) addAnimalFood(id, food, role);

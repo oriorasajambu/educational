@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { deleteDB } from 'idb';
+import { deleteDB, openDB } from 'idb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { freeLook, guest, type Explorer } from './explorers';
 import { DATABASE, openStorage } from './storage';
@@ -72,6 +72,39 @@ describe('what the device remembers', () => {
     expect(after.explorers()).toEqual([star]);
     expect(after.answersOf(wave)).toEqual([]);
     expect(after.answersOf(star)).toHaveLength(1);
+  });
+
+  it('opens the saves of version 1', async () => {
+    const old = await openDB(DATABASE, 1, {
+      upgrade(db) {
+        db.createObjectStore('explorers', { keyPath: 'id' });
+        db.createObjectStore('answers', { keyPath: 'id' }).createIndex('explorer', 'explorer');
+      },
+    });
+    await old.put('explorers', wave);
+    await old.put('answers', { id: '1', explorer: 'a', answer: { id: '1', right: true } });
+    old.close();
+
+    const storage = await openStorage<Answer>();
+    expect(storage.explorers()).toEqual([wave]);
+    expect(storage.answersOf(wave)).toHaveLength(1);
+    expect(storage.settings()).toBeNull();
+    expect(storage.isSaving()).toBe(true);
+  });
+
+  it('forgets everything when asked', async () => {
+    const before = await openStorage<Answer>();
+    const agreed = { version: 1, at: 1 };
+    before.saveSettings({ locale: 'en', sound: false, captions: true, agreed });
+    before.saveExplorer(wave);
+    before.addAnswer(wave, { id: '1', right: true });
+    before.removeAll();
+    await before.written();
+
+    const after = await openStorage<Answer>();
+    expect(after.settings()).toBeNull();
+    expect(after.explorers()).toEqual([]);
+    expect(after.answersOf(wave)).toEqual([]);
   });
 
   it('plays on without saving when the browser refuses to open it', async () => {

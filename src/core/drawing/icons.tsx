@@ -39,6 +39,12 @@ export const icons = {
       <path d="M50 28V82M24 38h12M24 52h12M64 38h12M64 52h12" fill="none" {...outline(5)} />
     </>
   ),
+  'grown-up': (
+    <>
+      <circle cx={50} cy={30} r={15} fill={colour.white} {...outline(7)} />
+      <path d="M20 84C20 62 32 54 50 54C68 54 80 62 80 84Z" fill={colour.white} {...outline(7)} />
+    </>
+  ),
   star: (
     <path
       d="M50 14L61 38L87 41L68 59L73 85L50 72L27 85L32 59L13 41L39 38Z"

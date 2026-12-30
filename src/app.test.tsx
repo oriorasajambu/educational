@@ -3,22 +3,30 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/pr
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './app';
 import type { Explorer } from './core/explorers';
+import type { Locale } from './core/locale';
+import { PRIVACY_VERSION, type Settings } from './core/settings';
 import { openStorage, type Storage } from './core/storage';
 import type { Answer } from './games/satwa/engine/history';
 import facts from './games/satwa/generated/facts.json';
 import linesId from './games/satwa/generated/lines.id.json';
 
 let storage: Storage<Answer>;
+const agree = (locale: Locale, more: Partial<Settings> = {}) => {
+  const agreed = { version: PRIVACY_VERSION, at: 1 };
+  storage.saveSettings({ locale, sound: true, captions: true, agreed, ...more });
+};
 beforeEach(async () => {
   // jsdom has no layout and no sound.
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
   storage = await openStorage<Answer>();
+  agree('id');
 });
 afterEach(async () => {
   cleanup();
   vi.unstubAllGlobals();
-  for (const explorer of storage.explorers()) storage.removeExplorer(explorer);
+  storage.removeAll();
   await storage.written();
 });
 
@@ -38,24 +46,16 @@ const nameOf = (place: string) => lines[`place.${place}.name`] ?? '';
 const foodName = (food: string) => lines[`food.${food}.name`] ?? '';
 
 describe('App', () => {
-  it('shows everything in the chosen language, and changes all of it', async () => {
-    const { rerender } = render(<App storage={storage} locale="id" />);
-    expect(await button('Ulangi')).toBeDefined();
-    expect(screen.getAllByText('Siapa yang bermain?').length).toBeGreaterThan(0);
-    expect(document.documentElement.lang).toBe('id');
-
-    rerender(<App storage={storage} locale="en" />);
-    expect(await button('Say it again')).toBeDefined();
-    expect(screen.queryAllByText('Siapa yang bermain?')).toEqual([]);
-    expect(document.documentElement.lang).toBe('en');
-  });
-
   it('keeps the words for a screen reader when captions are off', async () => {
-    const { rerender } = render(<App storage={storage} locale="en" />);
+    agree('en');
+    const { unmount } = render(<App storage={storage} locale="en" />);
     await press('Guest');
     expect(await screen.findAllByText('Let’s start an expedition!')).toHaveLength(2);
+    unmount();
 
-    rerender(<App storage={storage} locale="en" captions={false} />);
+    agree('en', { captions: false });
+    render(<App storage={storage} locale="en" />);
+    await press('Guest');
     const [words, ...others] = screen.getAllByText('Let’s start an expedition!');
     expect(others).toEqual([]);
     expect(words?.closest('[aria-live]')).not.toBeNull();
@@ -278,5 +278,132 @@ describe('an expedition', () => {
       expect(screen.queryByText('Putar layarnya, ya!', { selector: 'p' })).toBeNull();
     });
     expect(said()).toBe(question);
+  });
+});
+
+describe('the pages for grown-ups', () => {
+  /** Reads the sum and types an answer that is off by this much. */
+  const answer = async (off = 0) => {
+    const [, a, b] = /(\d+) × (\d+)/.exec(screen.getByText(/×/).textContent) ?? [];
+    for (const digit of String(Number(a) * Number(b) + off)) await press(digit);
+    await press('Buka');
+  };
+  const open = async (explorer: Explorer) => {
+    storage.saveExplorer(explorer);
+    render(<App storage={storage} locale="id" />);
+    await press('Ombak, biru');
+    await press('Orang dewasa');
+  };
+
+  it('ask a grown-up to agree before the first game, in either language', async () => {
+    storage.removeAll();
+    const { unmount } = render(<App storage={storage} locale="id" />);
+    expect(await button('Saya orang dewasa dan saya setuju')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Tamu' })).toBeNull();
+    await press('English');
+    await press('I’m a grown-up and I agree');
+    expect(await button('Guest')).toBeDefined();
+    expect(document.documentElement.lang).toBe('en');
+    await storage.written();
+    unmount();
+
+    const again = await openStorage<Answer>();
+    expect(again.settings()).toMatchObject({ locale: 'en', agreed: { version: PRIVACY_VERSION } });
+    render(<App storage={again} locale="id" />);
+    expect(await button('Guest')).toBeDefined();
+  });
+
+  it('ask again when the text has changed', async () => {
+    agree('id', { agreed: { version: PRIVACY_VERSION - 1, at: 1 } });
+    render(<App storage={storage} locale="id" />);
+    expect(await button('Saya orang dewasa dan saya setuju')).toBeDefined();
+  });
+
+  it('open only after the right sum', async () => {
+    await open({ ...wave, locale: 'id' });
+    expect(screen.getByRole('heading', { name: 'Panggil orang dewasa, ya!' })).toBeDefined();
+    await answer(1);
+    expect(screen.getByText('Belum tepat. Coba lagi.').getAttribute('role')).toBe('status');
+    await answer();
+    expect(screen.getByRole('heading', { name: 'Halaman orang dewasa' })).toBeDefined();
+  });
+
+  it('can be answered with a keyboard', async () => {
+    await open({ ...wave, locale: 'id' });
+    const [, a, b] = /(\d+) × (\d+)/.exec(screen.getByText(/×/).textContent) ?? [];
+    const keys = ['7', 'Backspace', ...Array.from(String(Number(a) * Number(b))), 'Enter'];
+    for (const key of keys) fireEvent.keyDown(document.body, { key });
+    expect(await screen.findByRole('heading', { name: 'Halaman orang dewasa' })).toBeDefined();
+  });
+
+  it('change the language of the child, and keep it', async () => {
+    const explorer: Explorer = { ...wave, locale: 'id' };
+    await open(explorer);
+    await answer();
+    await press('English');
+    fireEvent.click(await screen.findByRole('switch', { name: 'Words on screen' }));
+    await press('Back to camp');
+    expect(await screen.findAllByText('Let’s start an expedition!')).toHaveLength(1);
+    await storage.written();
+
+    const again = await openStorage<Answer>();
+    expect(again.explorers()).toEqual([wave]);
+    expect(again.settings()).toMatchObject({ locale: 'en', captions: false });
+  });
+
+  it('delete an explorer, but only after asking once more', async () => {
+    const explorer: Explorer = { ...wave, locale: 'id' };
+    feed(explorer, 'harimau');
+    await open(explorer);
+    await answer();
+    await press('Hapus penjelajah ini');
+    await press('Batal');
+    expect(storage.explorers()).toHaveLength(1);
+    await press('Hapus penjelajah ini');
+    await press('Ya, hapus');
+    expect(await button('Tamu')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Ombak, biru' })).toBeNull();
+    expect(storage.answersOf(explorer)).toEqual([]);
+  });
+
+  it('delete everything, and start over with the agreement', async () => {
+    await open({ ...wave, locale: 'id' });
+    await answer();
+    await press('Hapus semua data');
+    await press('Ya, hapus');
+    expect(await button('Saya orang dewasa dan saya setuju')).toBeDefined();
+    await storage.written();
+    const again = await openStorage<Answer>();
+    expect(again.settings()).toBeNull();
+    expect(again.explorers()).toEqual([]);
+  });
+
+  it('say so when nothing can be saved', async () => {
+    storage = { ...storage, isSaving: () => false };
+    await open({ ...wave, locale: 'id' });
+    await answer();
+    expect(screen.getByText(/Kemajuan tidak tersimpan/)).toBeDefined();
+  });
+
+  it('show the sources of each animal', async () => {
+    await open({ ...wave, locale: 'id' });
+    await answer();
+    await screen.findByText(/Pulau Borneo/);
+    const links = screen.getAllByRole('link', { hidden: true });
+    for (const link of links) expect(link.getAttribute('href')).toMatch(/^https:/);
+    expect(links.length).toBeGreaterThan(2 * facts.animals.length);
+    expect(screen.getByText('Panthera tigris sumatrae')).toBeDefined();
+  });
+
+  it('work on a screen that is held upright', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    await open({ ...wave, locale: 'id' });
+    vi.stubGlobal('innerWidth', 360);
+    vi.stubGlobal('innerHeight', 800);
+    fireEvent(window, new Event('resize'));
+    await answer();
+    expect(screen.queryByText('Putar layarnya, ya!')).toBeNull();
+    await press('Ke kemah');
+    expect(await screen.findAllByText('Putar layarnya, ya!')).toBeDefined();
   });
 });

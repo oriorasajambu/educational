@@ -16,6 +16,7 @@ interface Props {
   /** Who is playing, or null while that is still the question. */
   explorer: Explorer | null;
   onPlay: (explorer: Explorer | null) => void;
+  onGrownUps: () => void;
 }
 
 /** Which screen shows, and what each one leads to. */
@@ -25,7 +26,7 @@ export function Game({ explorer, ...props }: Props) {
   return <Playing key={explorer.id} explorer={explorer} {...props} />;
 }
 
-function WhoPlays({ storage, locale, onPlay }: Omit<Props, 'explorer'>) {
+function WhoPlays({ storage, locale, onPlay }: Omit<Props, 'explorer' | 'onGrownUps'>) {
   const [isNew, setIsNew] = useState(false);
   if (!isNew)
     return (
@@ -55,7 +56,7 @@ function WhoPlays({ storage, locale, onPlay }: Omit<Props, 'explorer'>) {
 
 type Place = { at: 'camp' } | { at: 'journal' } | { at: 'expedition'; trip: string };
 
-function Playing({ storage, explorer, onPlay }: Props & { explorer: Explorer }) {
+function Playing({ storage, explorer, onPlay, onGrownUps }: Props & { explorer: Explorer }) {
   const [place, setPlace] = useState<Place>({ at: 'camp' });
   const toCamp = () => {
     setPlace({ at: 'camp' });
@@ -74,6 +75,7 @@ function Playing({ storage, explorer, onPlay }: Props & { explorer: Explorer }) 
           explorer={explorer}
           onStart={toExpedition}
           onJournal={toJournal}
+          onGrownUps={onGrownUps}
           onLeave={() => {
             onPlay(null);
           }}
